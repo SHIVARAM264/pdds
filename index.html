@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoReward 3.0 website</title>
+<meta name="claude:search" content="Multi-page startup website and working demo for EcoReward, an AI smart waste segregation machine with reward points and a quick-commerce store. Visitors explore the machine, technology, rewards calculator and investor page, sign in to a demo wallet, simulate deposits, shop with points and cash, and track a simulated delivery. A wallet with a scan-and-return flow, material impact rings, badges, levels and a machine finder sits beside a city-wise eco leaderboard that ranks users by locality, city, district, state, country and worldwide, with fraud checks and an operator review queue. Dark emerald and black product site with a machine simulator for operators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050d09;--bg2:#08150f;--card:#0c1c14;--line:#1b3527;--ink:#eef6f1;--mute:#98b3a4;--em:#10b981;--em2:#0a3d29;--mint:#7af0bf;--pl:#2f7fe0;--pa:#2fa35a;--we:#e3a72b;--warn:#f0b84b;--bad:#ef6b5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--mint)}img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}.deep{background:linear-gradient(180deg,#07241a,#050d09)}
+.mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--em);background:var(--em);color:#02140c;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#06130d;color:var(--ink);font:16px Inter,sans-serif}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--em2);color:var(--mint);font-size:13px;font-weight:600}
+.demo{display:inline-block;padding:2px 9px;border-radius:6px;border:1px dashed #5d7d6c;color:var(--mute);font-size:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.big{font:700 clamp(32px,4vw,48px)/1 "Space Grotesk",sans-serif;color:var(--mint)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:14px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(5,13,9,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--em),#0b6b47,var(--mint),var(--em));display:block}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+.links a.on,.links a:hover{color:var(--ink);background:var(--card)}
+#menuBtn{display:none}
+.cartBtn{position:relative}.cartBtn b{position:absolute;top:-6px;right:-6px;background:var(--mint);color:#02140c;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+@media(max-width:1240px){#menuBtn{display:inline-flex}.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:12px 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}}
+/* hero */
+.hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:center}
+.vid{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.vid figcaption{position:absolute;left:12px;bottom:12px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s}
+.step{border-top:2px solid var(--em);padding-top:14px}
+.step b{display:block;font:700 18px "Space Grotesk",sans-serif;margin-bottom:6px}
+/* bins */
+.bar{height:10px;border-radius:99px;background:#11251b;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+/* store */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 14px Inter,sans-serif}
+.chip.on{background:var(--em);color:#02140c;border-color:var(--em)}
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.prod .im{aspect-ratio:1.25;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.prod h4{margin:0;font:600 15px Inter,sans-serif}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--em);border-radius:999px;overflow:hidden}
+.qty button{width:36px;height:36px;border:0;background:var(--em);color:#02140c;font-weight:700;cursor:pointer}
+.qty span{min-width:30px;text-align:center}
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none}
+.scrim.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:60;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .hd{padding:16px 20px;border-bottom:1px solid var(--line)}.drawer .bd{padding:16px 20px;overflow:auto;flex:1}.drawer .ft{padding:16px 20px;border-top:1px solid var(--line)}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;z-index:60;padding:22px;display:none}
+.modal.open{display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--em);color:#02140c;padding:12px 18px;border-radius:12px;font-weight:600;z-index:80;display:none;max-width:calc(100% - 32px)}
+/* tracking */
+.track{display:grid;gap:0}
+.tstep{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-bottom:14px;position:relative}
+.tstep .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:3px;background:var(--bg)}
+.tstep.done .dot{background:var(--em);border-color:var(--em)}
+.tstep.now .dot{border-color:var(--mint);box-shadow:0 0 0 4px rgba(122,240,191,.15)}
+.route{position:relative;height:56px;margin:14px 0}
+.route .ln{position:absolute;left:24px;right:24px;top:27px;border-top:2px dashed var(--line)}
+.route .rd{position:absolute;top:16px;width:24px;height:24px;border-radius:50%;background:var(--mint);transition:left 1s}
+.route .end{position:absolute;top:0;font-size:12px;color:var(--mute)}
+/* app */
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{flex:none;min-height:44px;padding:0 14px;border:0;background:none;color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+.tab.on{color:var(--ink);border-color:var(--em)}
+.wallet{background:radial-gradient(120% 140% at 0% 0%,#14805a 0%,#0a3d29 45%,#06140e 100%);border-radius:20px;padding:24px;border:1px solid #1f6b4d}
+.log{font:13px/1.5 ui-monospace,Menlo,monospace;background:#030806;border:1px solid var(--line);border-radius:12px;padding:12px;height:220px;overflow:auto;white-space:pre-wrap;color:#a9d8c0}
+.mach{display:grid;gap:12px}
+footer{border-top:1px solid var(--line);background:#030806}
+.fgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+footer a{color:var(--mute);text-decoration:none;display:block;padding:3px 0}
+.spin{animation:spin 6s linear infinite;transform-origin:200px 250px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 6s ease-in-out infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(0,120px)}50%{transform:translate(0,120px)}70%{transform:translate(-95px,120px)}85%{transform:translate(-95px,230px);opacity:1}100%{transform:translate(-95px,230px);opacity:0}}
+.scan{animation:scan 6s ease-in-out infinite}
+@keyframes scan{0%,28%,52%,100%{opacity:0}32%,48%{opacity:.55}}
+/* wallet upgrades */
+.imps{grid-template-columns:repeat(3,minmax(0,1fr))}.imp svg[role=img]{width:100%;max-width:96px}
+@media(max-width:520px){.imps{gap:8px}.imps .card{padding:12px 6px}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.hasfab main{padding-bottom:84px}.imp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.imp .row{justify-content:center}
+.badges{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--mute)}
+.badge .bico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#16241d;color:#4d6358}
+.badge.on{color:var(--ink);border-color:#1f6b4d}.badge.on .bico{background:var(--em);color:#04150d}
+.mtag{font-size:12px;padding:2px 8px;border:1px solid;border-radius:999px}
+.vf{position:relative;aspect-ratio:1.3;margin:14px 0;border-radius:16px;background:linear-gradient(160deg,#0d241a,#020906);display:grid;place-items:center;overflow:hidden}
+.vf p{color:#cfe9dc;font-size:14px;max-width:60%;text-align:center;margin:0}
+.vf span{position:absolute;width:44px;height:44px;border:4px solid #fff}
+.vf .c1{top:14%;left:18%;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.vf .c2{top:14%;right:18%;border-left:0;border-bottom:0;border-radius:0 10px 0 0}.vf .c3{bottom:14%;left:18%;border-right:0;border-top:0;border-radius:0 0 0 10px}.vf .c4{bottom:14%;right:18%;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.vf .sl{left:20%;right:20%;width:auto;height:0;border:0;border-top:2px solid var(--mint);top:20%;animation:sl 2.2s ease-in-out infinite alternate}
+@keyframes sl{to{top:78%}}
+.itiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));margin:10px 0}
+.itile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}.itile:disabled{opacity:.5}
+.receipt{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fab{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--em);color:#02140c;font:700 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+.fab[hidden]{display:none}
+
+/* leaderboard */
+.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;font:600 13px Inter,sans-serif;color:#fff;flex:none}
+.who{display:flex;align-items:center;gap:10px}
+.tier{display:inline-block;padding:2px 9px;border:1px solid;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.mv{font-size:13px;color:var(--mute);white-space:nowrap}.mv.up{color:var(--mint)}.mv.dn{color:var(--bad)}
+.stat{font:700 24px/1.2 "Space Grotesk",sans-serif}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}.stats .card{padding:16px}
+@media(max-width:520px){.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{font-size:20px}}
+.podium{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:end}
+.pod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pod .av{width:56px;height:56px;font-size:18px}
+.pod.p1{order:2;border-color:#e3b341;background:linear-gradient(180deg,#2a2410,var(--card));padding-block:30px}.pod.p2{order:1}.pod.p3{order:3}
+.medal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;color:#1a1405}
+.p1 .medal{background:#e3b341}.p2 .medal{background:#c9d2d8}.p3 .medal{background:#c08a5a}
+.meRow td{background:rgba(16,185,129,.12)}
+.mine{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:20px}
+.ranks{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.ranks .card{padding:12px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:90px;margin:8px 0}.spark i{flex:1;background:var(--em);border-radius:4px 4px 0 0}.spark i.fc{background:none;border:2px dashed var(--mint)}
+.formula{font:600 18px "Space Grotesk",sans-serif;line-height:1.7}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.pod.p1,.pod.p2,.pod.p3{order:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#/"><i></i>EcoReward</a>
+  <div class="links" id="links">
+   <a href="#/">Home</a><a href="#/product">Machine</a><a href="#/technology">Technology</a><a href="#/rewards">Rewards</a><a href="#/leaderboard">Leaderboard</a><a href="#/express">EcoExpress</a><a href="#/business">Business</a><a href="#/investors">Investors</a><a href="#/operator">Operator</a>
+  </div>
+  <button class="btn gh sm cartBtn" id="cartBtn" aria-label="Open cart">Cart<b id="cartN">0</b></button>
+  <a class="btn sm" href="#/app" id="acctBtn">Sign in</a>
+  <button class="btn gh sm" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+ </nav>
+</header>
+<main id="main"><div class="band"><div class="in"><h1>EcoReward</h1><p>Turn waste into worth. Loading the site…</p></div></div></main>
+<footer class="band">
+ <div class="in">
+  <div class="fgrid">
+   <div><a class="logo" href="#/" style="margin-bottom:10px"><i></i>EcoReward</a><p class="small mute">AI-assisted waste segregation with rewards, being built in Bengaluru, Karnataka. Prototype stage: machine, AI model and store are in development.</p></div>
+   <div><b>Product</b><a href="#/product">The machine</a><a href="#/technology">Technology</a><a href="#/rewards">EcoPoints</a><a href="#/express">EcoExpress</a></div>
+   <div><b>Company</b><a href="#/business">For campuses and apartments</a><a href="#/investors">Investors</a><a href="#/operator">Operator console</a><a href="#/app">My account</a></div>
+   <div><b>About this demo</b><p class="small mute">Everything marked demo is sample data stored in this browser. No payments are taken, no hardware is connected and no messages are sent.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:24px">© 2026 EcoReward · D Shivaramkrishna · Bengaluru</p>
+ </div>
+</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart"><div class="hd row sp"><h3 style="margin:0">Your cart</h3><button class="btn gh sm" data-act="closeAll">Close</button></div><div class="bd" id="cartBody"></div><div class="ft" id="cartFoot"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<button class="fab" id="fab" data-act="scanOpen" aria-label="Scan and return" hidden><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Scan</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+/* ---------- data ---------- */
+const CATS=['All','Snacks','Beverages','Stationery','College essentials','Personal care','Reusable bottles','Sustainable','Coupons'];
+const MERCH=[{id:'m1',name:'Campus Corner Store',km:0.6},{id:'m2',name:'GreenLeaf Daily Needs',km:1.4},{id:'m3',name:'Pages & Pens Stationers',km:2.1}];
+const P=[
+ ['p1','Roasted peanuts 100 g','Snacks',40,'m1','pouch'],['p2','Ragi cookies 150 g','Snacks',55,'m2','box'],['p3','Masala makhana 60 g','Snacks',90,'m2','pouch'],
+ ['p4','Coconut water 200 ml','Beverages',45,'m1','can'],['p5','Buttermilk 200 ml','Beverages',20,'m1','bottle'],['p6','Cold coffee 180 ml','Beverages',60,'m2','can'],
+ ['p7','Ball pens, pack of 5','Stationery',50,'m3','pen'],['p8','A4 ruled notebook','Stationery',75,'m3','book'],['p9','Graph book','Stationery',40,'m3','book'],
+ ['p10','Scientific calculator','College essentials',650,'m3','calc'],['p11','Lab record file','College essentials',120,'m3','book'],
+ ['p12','Herbal soap','Personal care',45,'m2','box'],['p13','Bamboo toothbrush','Personal care',60,'m2','brush'],
+ ['p14','Steel bottle 750 ml','Reusable bottles',399,'m2','bottle'],['p15','Glass bottle 500 ml','Reusable bottles',249,'m2','bottle'],
+ ['p16','Cloth shopping bag','Sustainable',80,'m2','bag'],['p17','Recycled-paper notebook','Sustainable',95,'m3','book'],
+ ['p18','₹50 off at Campus Corner','Coupons',50,'m1','coupon']
+].map(([id,name,cat,price,m,shape],i)=>({id,name,cat,price,m,shape,stock:[12,8,0,20,30,10,25,18,9,4,15,22,14,7,5,30,11,99][i]}));
+const MAT={plastic:{n:'Plastic',c:'var(--pl)',pts:175},paper:{n:'Paper',c:'var(--pa)',pts:100},wet:{n:'Wet',c:'var(--we)',pts:25}};
+const ITEMS=[['PET bottle 500 ml','plastic',25,'plastic'],['Milk pouch','plastic',8,'plastic'],['Newspaper sheets','paper',120,'paper'],['Cardboard box','paper',180,'cardboard'],['Fruit peels','wet',150,'wet'],['Tea leaves and filter','wet',60,'wet']];
+const LOC={harohalli:{l:'Harohalli',c:'Kanakapura',d:'Bengaluru South',s:'Karnataka',n:'India'},kanakapura:{l:'Kanakapura town',c:'Kanakapura',d:'Bengaluru South',s:'Karnataka',n:'India'},jayanagar:{l:'Jayanagar',c:'Bengaluru',d:'Bengaluru Urban',s:'Karnataka',n:'India'},kslayout:{l:'Kumaraswamy Layout',c:'Bengaluru',d:'Bengaluru Urban',s:'Karnataka',n:'India'},kuvempu:{l:'Kuvempunagar',c:'Mysuru',d:'Mysuru',s:'Karnataka',n:'India'},adyar:{l:'Adyar',c:'Chennai',d:'Chennai',s:'Tamil Nadu',n:'India'}};
+const LEVELS=[['l','My locality','Locality'],['c','My city','City'],['d','My district','District'],['s','My state','State'],['n','India','Country'],['w','Worldwide','World']];
+const PERIODS=[['today','Today'],['week','Weekly'],['month','Monthly'],['year','Yearly'],['all','All time']];
+const TIERS=[['Bronze',0,'#c08a5a'],['Silver',50,'#b8c4cc'],['Gold',120,'#e3b341'],['Platinum',250,'#7fd3c9'],['Diamond',400,'#7aa8ff'],['Eco Hero',600,'#7af0bf']];
+const MNAME={plastic:'Plastic',paper:'Paper',cardboard:'Cardboard',metal:'Metal',glass:'Glass',ewaste:'E-waste',wet:'Wet waste'};
+const DEFCFG={w:{plastic:100,paper:60,cardboard:50,metal:120,glass:30,ewaste:150,wet:20},quality:0.10,day:5,weekDays:7,cap:300,community:true};
+const MSITE={'ER-001':['Harohalli campus, block 1 (sample)','harohalli'],'ER-002':['Kanakapura town college (sample)','kanakapura'],'ER-003':['Jayanagar apartment complex (sample)','jayanagar'],'ER-004':['Kumaraswamy Layout campus (sample)','kslayout'],'ER-005':['Kuvempunagar college (sample)','kuvempu'],'ER-006':['Adyar apartments (sample)','adyar']};
+const POINT_VALUE=0.10; // ₹ per point when redeemed (proposed)
+
+/* ---------- state ---------- */
+const KEY='ecoreward3';
+const fresh=()=>({user:null,ledger:[],deposits:[],cart:{},orders:[],leads:[],pool:5000,seen:{},machines:[
+ {id:'ER-001',site:'Campus A, block 1 (sample)',on:true,fill:{plastic:42,paper:28,wet:63},temp:31,motor:'ok',last:Date.now()},
+ {id:'ER-002',site:'Campus A, library (sample)',on:true,fill:{plastic:71,paper:55,wet:18},temp:30,motor:'ok',last:Date.now()},
+ {id:'ER-003',site:'Apartment complex B (sample)',on:false,fill:{plastic:12,paper:9,wet:35},temp:0,motor:'unknown',last:Date.now()-36e5*5}],maint:[],notes:[]});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* upgrade data saved by the earlier version without losing it */
+S.cfg=Object.assign(JSON.parse(JSON.stringify(DEFCFG)),S.cfg||{});S.cfg.w=Object.assign({},DEFCFG.w,S.cfg.w||{});
+S.reviews=S.reviews||{};S.audit=S.audit||[];S.bonuses=S.bonuses||[];
+for(const id in MSITE){let m=S.machines.find(x=>x.id===id);if(!m){m={id,on:true,fill:{plastic:20,paper:15,wet:30},temp:30,motor:'ok',last:Date.now()};S.machines.push(m)}m.site=MSITE[id][0];m.loc=MSITE[id][1]}
+S.deposits.forEach(d=>{if(!d.status)d.status=d.ok?'verified':'rejected';if(!d.loc)d.loc=(MSITE[d.m]||MSITE['ER-001'])[1];if(!d.smat)d.smat=d.name==='Cardboard box'?'cardboard':d.mat});
+if(S.user&&!S.user.home)S.user.home='harohalli';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const $=s=>document.querySelector(s);
+const now=()=>new Date();
+const fmt=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const bal=()=>S.ledger.reduce((a,e)=>a+e.pts,0);
+const liability=()=>bal()*POINT_VALUE;
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600)}
+function note(t){S.notes.unshift({t:Date.now(),text:t});S.notes=S.notes.slice(0,40)}
+/* idempotent ledger: one entry per key, balance never edited directly */
+function credit(key,pts,kind,text){if(S.ledger.some(e=>e.key===key))return false;S.ledger.push({key,pts,kind,text,t:Date.now()});return true}
+
+/* ---------- drawings ---------- */
+function machineSVG(w){return `<svg viewBox="0 0 400 470" width="${w||'100%'}" role="img" aria-label="EcoReward machine concept with plastic, paper and wet waste bins">
+<defs><linearGradient id="bd" x1="0" x2="1"><stop offset="0" stop-color="#2b302e"/><stop offset="1" stop-color="#1a1e1c"/></linearGradient><linearGradient id="tp" y1="0" y2="1"><stop offset="0" stop-color="#3a403d"/><stop offset="1" stop-color="#242927"/></linearGradient></defs>
+<ellipse cx="200" cy="452" rx="170" ry="12" fill="#000" opacity=".45"/>
+<path d="M70 70 L330 70 L360 130 L40 130 Z" fill="url(#tp)"/><rect x="150" y="82" width="100" height="38" rx="6" fill="#0b1f17" stroke="#10b981"/><text x="200" y="106" fill="#7af0bf" font-size="12" text-anchor="middle" font-family="Inter">Scan QR</text>
+<rect x="40" y="130" width="320" height="310" rx="10" fill="url(#bd)"/><rect x="40" y="130" width="8" height="310" fill="#10b981"/><rect x="352" y="130" width="8" height="310" fill="#0b6b47"/>
+<text x="210" y="172" fill="#fff" font-size="26" font-weight="700" font-family="Space Grotesk,Inter" text-anchor="middle">EcoReward</text><text x="210" y="192" fill="#98b3a4" font-size="11" text-anchor="middle" font-family="Inter">Smart waste management system</text>
+<g font-family="Inter" font-size="10" fill="#9fd9bf"><rect x="60" y="215" width="62" height="170" rx="6" fill="#141917"/><text x="91" y="240" text-anchor="middle">NFC</text><text x="91" y="275" text-anchor="middle">RFID</text><rect x="74" y="300" width="34" height="34" fill="#e9f5ee"/><rect x="78" y="304" width="10" height="10" fill="#111"/><rect x="94" y="304" width="10" height="10" fill="#111"/><rect x="78" y="320" width="10" height="10" fill="#111"/><rect x="96" y="322" width="6" height="6" fill="#111"/><text x="91" y="352" text-anchor="middle">QR code</text></g>
+<g font-family="Inter" font-size="12" font-weight="600" text-anchor="middle"><rect x="134" y="215" width="66" height="200" rx="6" fill="#2f7fe0"/><text x="167" y="240" fill="#fff">Plastic</text><circle cx="167" cy="320" r="18" fill="none" stroke="#fff" stroke-width="3"/>
+<rect x="208" y="215" width="66" height="200" rx="6" fill="#2fa35a"/><text x="241" y="240" fill="#fff">Paper</text><circle cx="241" cy="320" r="18" fill="none" stroke="#fff" stroke-width="3"/>
+<rect x="282" y="215" width="66" height="200" rx="6" fill="#e3a72b"/><text x="315" y="240" fill="#1a1405">Wet waste</text><circle cx="315" cy="320" r="18" fill="none" stroke="#1a1405" stroke-width="3"/></g>
+<rect x="52" y="440" width="22" height="10" fill="#111"/><rect x="326" y="440" width="22" height="10" fill="#111"/></svg>`}
+function mechSVG(){return `<svg viewBox="0 0 400 470" width="100%" role="img" aria-label="Inside the machine: inlet, camera, rotary disc, pusher and three bins">
+<rect x="20" y="20" width="360" height="430" rx="14" fill="#0a1711" stroke="#1b3527"/>
+<rect x="160" y="34" width="80" height="22" rx="4" fill="#1b3527"/><text x="200" y="50" fill="#98b3a4" font-size="11" text-anchor="middle" font-family="Inter">Inlet</text>
+<rect x="290" y="80" width="54" height="26" rx="5" fill="#1d2622" stroke="#10b981"/><text x="317" y="97" fill="#7af0bf" font-size="10" text-anchor="middle" font-family="Inter">Camera</text>
+<path class="scan" d="M290 98 L215 175 L185 175 Z" fill="#7af0bf"/>
+<g class="spin"><ellipse cx="200" cy="250" rx="110" ry="18" fill="#163428" stroke="#10b981"/></g>
+<text x="200" y="285" fill="#98b3a4" font-size="11" text-anchor="middle" font-family="Inter">Rotary disc + load cell</text>
+<rect x="315" y="232" width="50" height="14" rx="3" fill="#2a3a33"/><text x="340" y="226" fill="#98b3a4" font-size="10" text-anchor="middle" font-family="Inter">Pusher</text>
+<circle class="drop" cx="200" cy="70" r="12" fill="#2f7fe0" stroke="#fff"/>
+<g font-family="Inter" font-size="11" text-anchor="middle"><rect x="45" y="330" width="96" height="100" rx="6" fill="#2f7fe0" opacity=".85"/><text x="93" y="420" fill="#fff">Plastic</text>
+<rect x="152" y="330" width="96" height="100" rx="6" fill="#2fa35a" opacity=".85"/><text x="200" y="420" fill="#fff">Paper</text>
+<rect x="259" y="330" width="96" height="100" rx="6" fill="#e3a72b" opacity=".9"/><text x="307" y="420" fill="#1a1405">Wet</text>
+<g fill="#cfe9dc" font-size="10"><text x="93" y="347">Ultrasonic</text><text x="200" y="347">Ultrasonic</text><text x="307" y="347" fill="#1a1405">Ultrasonic</text></g></g></svg>`}
+const SHAPES={pouch:'<path d="M30 18h40l6 64H24z"/>',box:'<rect x="24" y="22" width="52" height="58" rx="4"/>',can:'<rect x="34" y="16" width="32" height="66" rx="8"/>',bottle:'<path d="M42 14h16v12c8 4 12 10 12 18v36H30V44c0-8 4-14 12-18z"/>',pen:'<rect x="46" y="12" width="8" height="70" rx="3"/>',book:'<rect x="26" y="16" width="48" height="66" rx="4"/>',calc:'<rect x="28" y="14" width="44" height="68" rx="6"/>',brush:'<rect x="47" y="10" width="6" height="74" rx="3"/>',bag:'<path d="M26 34h48l-4 48H30zM38 34c0-14 24-14 24 0" />',coupon:'<path d="M18 30h64v12a8 8 0 0 0 0 16v12H18V58a8 8 0 0 0 0-16z"/>'};
+const TINT={Snacks:'#3a2a10',Beverages:'#0f2a3a',Stationery:'#2a1f3a',"College essentials":'#1f2a3a','Personal care':'#3a1f2a','Reusable bottles':'#103a2e',Sustainable:'#1d3a12',Coupons:'#3a3210'};
+const pimg=p=>`<div class="im" data-act="pd" data-id="${p.id}" style="background:${TINT[p.cat]}" role="button" aria-label="View ${esc(p.name)}"><svg viewBox="0 0 100 100" width="58%" fill="#cfe9dc" opacity=".85">${SHAPES[p.shape]}</svg></div>`;
+function qrSVG(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let r='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const a=x>13?x-14:x,b=y>13?y-14:y;on=a==0||a==6||b==0||b==6||(a>1&&a<5&&b>1&&b<5)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-2 -2 25 25" width="150" style="background:#fff;border-radius:8px" fill="#05140d" role="img" aria-label="Demo member code">${r}</svg>`}
+
+/* ---------- pages ---------- */
+const pages={};
+pages['']=()=>`
+<section class="band deep"><div class="in hero">
+ <div><span class="pill">Prototype in development · Bengaluru</span><h1 style="margin-top:16px">Turn waste into worth.</h1>
+ <p style="font-size:18px" class="mute">EcoReward is a smart machine that looks at each item you drop in, sorts it into plastic, paper or wet waste, and pays you EcoPoints you can spend at nearby shops through EcoExpress.</p>
+ <div class="row" style="margin-top:20px"><a class="btn" href="#/product">See the machine</a><a class="btn gh" href="#/app">Try the demo wallet</a></div></div>
+ <figure class="vid" style="margin:0"><video src="ecoreward-concept.mp4" poster="front.jpg" autoplay muted loop playsinline controls aria-label="EcoReward concept animation"></video><figcaption><span class="demo" style="background:rgba(0,0,0,.6)">Concept animation, not footage of a working unit</span></figcaption></figure>
+</div></section>
+<section class="band"><div class="in"><h2>How it works</h2><p class="mute">Four steps from a used bottle to something useful.</p>
+ <div class="steps" style="margin-top:24px">${[['Scan','Show your EcoReward QR code on the machine screen to start a session.'],['Drop','Put one item in the inlet. The camera and sensors inspect it.'],['Sort','The machine routes it to the plastic, paper or wet waste bin.'],['Earn and spend','EcoPoints land in your wallet; spend them on EcoExpress or partner coupons.']].map(([b,t])=>`<div class="step"><b>${b}</b><span class="mute">${t}</span></div>`).join('')}</div></div></section>
+<section class="band alt"><div class="in two"><div>${machineSVG()}</div><div><h2>One machine, three streams</h2><p class="mute">Computer vision identifies each item, a load cell weighs it, and ultrasonic sensors report how full each bin is. Operators see every machine live and get an alert before a bin overflows.</p>
+ <div class="grid" style="margin-top:16px">${Object.values(MAT).map(m=>`<div class="card"><b style="color:${m.c}">${m.n}</b><div class="tiny">Separate bin with its own fill sensor</div></div>`).join('')}</div>
+ <a class="btn gh" style="margin-top:20px" href="#/technology">How the AI works</a></div></div></section>
+<section class="band"><div class="in two"><div><h2>Why now</h2><p>India's Solid Waste Management Rules, 2026 made segregation at source mandatory from 1 April 2026, in four streams: wet, dry, sanitary and special care. Large campuses, offices and apartments must now show how their waste is separated and processed.</p><p class="tiny">Source: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246814">Press Information Bureau, 30 March 2026</a></p></div>
+ <div class="card"><h3>What we will measure in pilots</h3><p class="mute small">No impact numbers yet: the first machine has not been deployed. Each pilot will report:</p><ul class="mute">${['Kilograms collected per stream','Sorting accuracy from weekly hand audits','Contamination in each bin','Active users and repeat users','Machine uptime and jams'].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
+<section class="band alt"><div class="in two"><div><h2>EcoPoints you can actually use</h2><p class="mute">Points are funded by recyclers and sponsor brands, never printed from nothing. Spend them on snacks, stationery, reusable bottles or partner coupons.</p><a class="btn" href="#/rewards">See how points work</a></div>
+ <div class="pgrid">${P.slice(0,4).map(prodCard).join('')}</div></div></section>
+<section class="band"><div class="in grid">
+ <div class="card"><h3>For campuses and apartments</h3><p class="mute">Install a machine, get stream-wise weight reports for compliance and a reward programme for your community.</p><a href="#/business">Request a pilot</a></div>
+ <div class="card"><h3>For investors</h3><p class="mute">Problem, model, unit economics and roadmap, with every assumption stated.</p><a href="#/investors">Read the investor page</a></div>
+ <div class="card"><h3>For operators</h3><p class="mute">Live fill levels, motor status and alerts, testable today with the device simulator.</p><a href="#/operator">Open the console</a></div>
+</div></section>`;
+
+pages.product=()=>`
+<section class="band deep"><div class="in two"><div>${machineSVG()}</div><div><span class="pill">Concept design v1</span><h1 style="margin-top:14px">The EcoReward machine</h1><p class="mute">A free-standing cabinet with a top inlet, touch screen, QR, NFC and RFID sign-in, and three colour-coded bins. Built for campuses, offices, apartment complexes and transit stations.</p>
+<div class="row"><a class="btn" href="#/business">Request a pilot</a><a class="btn gh" href="#/technology">Technology</a></div></div></div></section>
+<section class="band"><div class="in two"><div><h2>Inside: how an item is sorted</h2><ol class="mute">${['The user signs in and drops one item through the inlet.','The camera captures it under fixed lighting; sensors check weight, moisture and metal.','The AI service returns a class and a confidence score.','The rotary disc turns to the matching bin and the pusher moves the item off.','Ultrasonic sensors update the bin fill level; points are credited if the item was accepted.'].map(x=>`<li style="margin-bottom:8px">${x}</li>`).join('')}</ol>
+<p class="tiny">Under review for prototype v2: a single tilting tray in place of disc + pusher, and a reject bin for unknown or low-confidence items.</p></div><div class="card">${mechSVG()}</div></div></section>
+<section class="band alt"><div class="in"><h2>Components</h2><div class="grid" style="margin-top:16px">${[['Controller','ESP32 for motors and sensors; Raspberry Pi 5 for on-device AI'],['Camera','2–5 MP module with LED ring light inside a closed chamber'],['Sensors','IR item detection, ultrasonic fill level per bin, load cell with HX711, moisture and inductive metal probes'],['Actuators','Stepper motor for the disc, servo-driven pusher, inlet flap'],['Sign-in','QR on screen, NFC and RFID readers'],['Display','7-inch touch screen'],['Connectivity','Wi-Fi with MQTT to the cloud; 4G optional'],['Power','Mains via certified 12 V supply with fuse and surge protection']].map(([a,b])=>`<div class="card"><b>${a}</b><p class="mute small" style="margin-top:6px">${b}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="in two"><div><h2>Specifications</h2><p class="tiny">Proposed figures for concept v1. They will change after prototype testing.</p></div><div class="tw"><table><tbody>${[['Size','About 1200 × 750 × 1200 mm (concept); prototype target 600 × 450 × 900 mm'],['Streams','Plastic, paper, wet waste'],['Items per deposit','One at a time'],['Sign-in','QR, NFC, RFID'],['Data','Weight, class, confidence and photo for each item'],['Status','Not yet built; desk prototype in progress']].map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div></div></section>
+<section class="band alt"><div class="in"><h2>Where it fits</h2><div class="grid" style="margin-top:16px">${[['College campuses','Canteens, hostels and libraries with steady footfall'],['Apartment complexes','Bulk waste generators that must segregate on site'],['Corporate campuses','Cafeterias and ESG reporting'],['Transit stations','High bottle volume; later phase, needs a sturdier build']].map(([a,b])=>`<div class="card"><b>${a}</b><p class="mute small" style="margin-top:6px">${b}</p></div>`).join('')}</div></div></section>`;
+
+pages.technology=()=>`
+<section class="band deep"><div class="in"><span class="pill">Architecture</span><h1 style="margin-top:14px">From one item to a live dashboard</h1><p class="mute" style="font-size:18px">The AI only identifies waste. A separate embedded controller moves the motors, so a software fault can never drive the machine unsafely.</p>
+<div class="steps" style="margin-top:28px">${[['Machine','ESP32 reads sensors and drives motors; camera captures the item'],['Edge AI','Raspberry Pi runs the classifier offline and returns class + confidence'],['MQTT broker','Telemetry, bin levels and faults stream to the cloud'],['Backend','Node.js API, PostgreSQL ledger, Redis queues, WebSockets'],['Apps','Customer wallet, EcoExpress, merchant, delivery and operator dashboards']].map(([b,t])=>`<div class="step"><b>${b}</b><span class="mute small">${t}</span></div>`).join('')}</div></div></section>
+<section class="band"><div class="in grid">${[
+['Computer vision','A camera inside a closed, evenly lit chamber photographs each item against a plain background, which makes recognition far more reliable than an open bin.'],
+['Machine learning','Transfer learning on a pretrained model (MobileNet or EfficientNet) using public data such as TrashNet plus our own photos of Indian packaging.'],
+['Object detection','Detects whether more than one item was dropped, so the machine can ask the user to take one out.'],
+['IoT sensors','Load cell for weight, ultrasonic for fill level, IR for item presence, moisture and inductive probes to confirm wet and metal items.'],
+['Automated segregation','The controller acts only on a confident class; anything uncertain is rejected and no points are paid.'],
+['Cloud monitoring','Every machine reports health, temperature and motor state; operators get full-bin and fault alerts.'],
+['Predictive analytics','Fill-level forecasts tell collectors which machines to empty and when, instead of fixed rounds.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mute">${b}</p></div>`).join('')}</div></section>
+<section class="band alt"><div class="in two"><div><h2>Model status</h2><p>The classifier has not been trained or tested yet, so we publish no accuracy figure. When it is, this section will show accuracy, precision, recall, F1 score, the confusion matrix and inference time on a held-out test set of real items.</p></div>
+<div class="card"><h3>Dataset plan</h3><ol class="mute small">${['Start with TrashNet (2,527 images, MIT licence) for plastic and paper.','Photograph 300+ real items per class inside the prototype chamber: PET bottles, milk pouches, chips packets, paper cups, newspaper, food waste.','Label with a dataset tool; keep 20% aside for testing only.','Train, then measure on the test set before any number is shown here.','Retrain monthly with audited items from pilot machines.'].map(x=>`<li style="margin-bottom:6px">${x}</li>`).join('')}</ol></div></div></section>`;
+
+pages.rewards=()=>`
+<section class="band deep"><div class="in two"><div><span class="pill">EcoPoints</span><h1 style="margin-top:14px">Rewards that pay for themselves</h1><p class="mute" style="font-size:18px">Every point is backed by money already received from recyclers or sponsor brands. If the reward pool runs low, earning pauses instead of creating debt.</p></div>
+<div class="card"><h3>Point rate calculator</h3><p class="tiny">Example inputs; replace them with real recycler quotes and sponsor contracts.</p>
+<label for="rv">Recycler pays, ₹ per kg</label><input id="rv" type="number" value="15" min="0">
+<label for="sv">Sponsor pays, ₹ per kg</label><input id="sv" type="number" value="20" min="0">
+<label for="sh">Share passed to users, %</label><input id="sh" type="number" value="50" min="0" max="100">
+<label for="pv">Value of one point when spent, ₹</label><input id="pv" type="number" value="0.10" step="0.01" min="0.01">
+<p style="margin-top:14px">Points per kg: <b class="big" id="ppk">175</b></p><p class="mute small" id="ppx"></p></div></div></section>
+<section class="band"><div class="in"><h2>Demo earning rates</h2><p class="mute">Used by the deposit simulator in this demo, from the example inputs above. EcoReward keeps the other half to run the machines.</p>
+<div class="grid" style="margin-top:16px">${Object.values(MAT).map(m=>`<div class="card"><b style="color:${m.c}">${m.n}</b><div class="big" style="margin-top:8px">${m.pts}</div><div class="tiny">points per kg accepted (demo)</div></div>`).join('')}</div>
+<p class="tiny" style="margin-top:12px">1 point = ₹${POINT_VALUE.toFixed(2)} when spent (proposed). Points expire 12 months after they are earned (proposed rule).</p></div></section>
+<section class="band alt"><div class="in two"><div><h2>Ways to spend</h2><div class="grid" style="margin-top:12px">${['Snacks and drinks','Stationery','College essentials','Reusable bottles','Partner coupons','Donate to a campus green fund'].map(x=>`<div class="card small">${x}</div>`).join('')}</div><a class="btn" style="margin-top:20px" href="#/express">Open EcoExpress</a></div>
+<div><h3>Leaderboard</h3>${lbPreview()}
+<h3 style="margin-top:24px">Challenges <span class="demo">demo</span></h3>${[['Bottle week','Deposit 10 plastic items in 7 days',' +50 bonus points, sponsor-funded'],['Zero mix','Get 20 items accepted with no rejects','+30 bonus points']].map(([a,b,c])=>`<div class="card" style="margin-bottom:10px"><b>${a}</b><div class="mute small">${b} · ${c}</div></div>`).join('')}</div></div></section>
+<section class="band"><div class="in"><h2>Fraud protection</h2><div class="grid">${['Each deposit has a unique ID; it can credit points only once.','Weight and photo must match the class, or the item is rejected.','Daily earning cap per user and per machine.','Users can never edit their own balance; it is the sum of ledger entries.'].map(x=>`<div class="card mute small">${x}</div>`).join('')}</div></div></section>`;
+
+/* ---------- store ---------- */
+let cat='All',q='';
+function prodCard(p){const n=S.cart[p.id]||0,m=MERCH.find(x=>x.id===p.m);return `<div class="prod">${pimg(p)}<h4>${esc(p.name)}</h4><div class="tiny">${esc(m.name)} · ${m.km} km</div><div class="row sp"><b>${inr(p.price)}</b>${p.stock<=0?'<span class="tiny">Out of stock</span>':n?`<span class="qty"><button data-act="dec" data-id="${p.id}" aria-label="Remove one">−</button><span>${n}</span><button data-act="inc" data-id="${p.id}" aria-label="Add one">+</button></span>`:`<button class="btn sm" data-act="inc" data-id="${p.id}">Add</button>`}</div></div>`}
+pages.express=()=>`
+<section class="band deep" style="padding-bottom:24px"><div class="in"><div class="row sp"><div><span class="pill">EcoExpress</span><h1 style="margin-top:12px">Spend points nearby</h1><p class="mute">Partner shops deliver to you. Pay with points, cash, or both.</p></div>
+<div class="card small" style="max-width:360px"><b>Delivering near you</b><div class="mute" id="locTxt">Location not shared. Showing demo shops.</div><button class="btn gh sm" style="margin-top:8px" data-act="loc">Use my location</button></div></div>
+<div style="margin-top:20px"><label for="qs">Search products</label><input id="qs" type="search" placeholder="Try notebook, coffee, bottle" value="${esc(q)}"></div>
+<div class="chips" style="margin-top:14px">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div></div></section>
+<section class="band" style="padding-top:24px"><div class="in"><p class="tiny">Demo catalogue and shops. Prices and stock are samples; no real order is placed.</p><div class="pgrid" id="pgrid"></div>
+<h2 style="margin-top:48px">Nearby partner shops <span class="demo">demo</span></h2><div class="grid">${MERCH.map(m=>`<div class="card"><b>${m.name}</b><div class="mute small">${m.km} km · ${P.filter(p=>p.m===m.id).length} products · open 8 am–10 pm</div></div>`).join('')}</div>
+<h2 style="margin-top:48px">Your orders</h2><div id="olist">${orderList()}</div></div></section>`;
+function drawGrid(){const g=$('#pgrid');if(!g)return;const ql=q.toLowerCase();const list=P.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(ql));g.innerHTML=list.length?list.map(prodCard).join(''):'<p class="mute">No products match. Try another word or category.</p>'}
+const cartItems=()=>Object.entries(S.cart).map(([id,n])=>({p:P.find(x=>x.id===id),n})).filter(x=>x.p&&x.n>0);
+const subtotal=()=>cartItems().reduce((a,x)=>a+x.p.price*x.n,0);
+const DELIV=25;
+function drawCart(){const items=cartItems();$('#cartN').textContent=items.reduce((a,x)=>a+x.n,0);
+ $('#cartBody').innerHTML=items.length?items.map(({p,n})=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.name)}</b><div class="tiny">${inr(p.price)} each</div></div><span class="qty"><button data-act="dec" data-id="${p.id}" aria-label="Remove one">−</button><span>${n}</span><button data-act="inc" data-id="${p.id}" aria-label="Add one">+</button></span></div>`).join(''):'<p class="mute">Your cart is empty. Add something from EcoExpress.</p>';
+ $('#cartFoot').innerHTML=items.length?`<div class="row sp"><span>Items</span><b>${inr(subtotal())}</b></div><div class="row sp mute small"><span>Delivery (demo flat fee)</span><span>${inr(DELIV)}</span></div><button class="btn" style="width:100%;margin-top:12px" data-act="checkout">Checkout</button>`:''}
+function orderList(){if(!S.orders.length)return '<p class="mute">No orders yet.</p>';return S.orders.slice().reverse().map(o=>`<div class="card row sp" style="margin-bottom:10px"><div><b>Order ${o.id}</b><div class="tiny">${fmt(o.t)} · ${o.items.length} item(s) · ${inr(o.total)}</div></div><div class="row"><span class="pill">${STAT[o.st]}</span><button class="btn gh sm" data-act="track" data-id="${o.id}">Track</button></div></div>`).join('')}
+const STAT=['Placed','Accepted by shop','Picked up','On the way','Delivered','Cancelled'];
+function checkout(){if(!S.user){closeAll();location.hash='#/app';toast('Sign in to check out');return}
+ const sub=subtotal(),tot=sub+DELIV,maxPts=Math.min(bal(),Math.floor(tot*0.5/POINT_VALUE));
+ openModal(`<h3>Checkout</h3><p class="tiny">Demo checkout: no money is taken and no shop receives this order.</p>
+ <div class="row sp"><span>Items</span><b>${inr(sub)}</b></div><div class="row sp"><span>Delivery</span><b>${inr(DELIV)}</b></div><div class="row sp"><span>Total</span><b>${inr(tot)}</b></div>
+ <label for="ptsUse">Points to use (you have ${bal()}; up to 50% of the total)</label><input id="ptsUse" type="range" min="0" max="${maxPts}" step="10" value="${maxPts}">
+ <p id="payLine" class="mute"></p>
+ <label for="addr">Delivery address</label><input id="addr" value="${esc(S.user.addr||'')}" placeholder="Hostel, block and room">
+ <label for="payM">Pay the rest by</label><select id="payM"><option>Cash on delivery</option><option>UPI on delivery</option></select>
+ <div class="row" style="margin-top:16px"><button class="btn" data-act="place">Place order</button><button class="btn gh" data-act="closeAll">Cancel</button></div>`);
+ const upd=()=>{const pts=+$('#ptsUse').value;$('#payLine').textContent=`Points: ${pts} (${inr(pts*POINT_VALUE)}) · Cash: ${inr(tot-pts*POINT_VALUE)}`};$('#ptsUse').oninput=upd;upd()}
+function place(){const addr=$('#addr').value.trim();if(!addr){toast('Add a delivery address');return}
+ const items=cartItems();for(const {p,n} of items)if(p.stock<n){toast(p.name+' has only '+p.stock+' left');return}
+ const pts=+$('#ptsUse').value,tot=subtotal()+DELIV,id='EX'+String(Date.now()).slice(-6);
+ if(pts>bal()){toast('Not enough points');return}
+ if(pts>0)credit('spend-'+id,-pts,'spend','Order '+id);
+ items.forEach(({p,n})=>p.stock-=n);
+ S.user.addr=addr;S.orders.push({id,t:Date.now(),items:items.map(({p,n})=>({id:p.id,name:p.name,n,price:p.price})),total:tot,pts,cash:tot-pts*POINT_VALUE,pay:$('#payM').value,st:0,m:items[0].p.m});
+ S.cart={};note('Order '+id+' placed');save();closeAll();drawCart();toast('Order placed (demo)');location.hash='#/track/'+id}
+pages.track=(id)=>{const o=S.orders.find(x=>x.id===id);if(!o)return `<section class="band"><div class="in"><h1>Order not found</h1><a href="#/express">Back to EcoExpress</a></div></section>`;const m=MERCH.find(x=>x.id===o.m);const eta=Math.round(12+m.km*6);
+ return `<section class="band"><div class="in two" style="align-items:start"><div><span class="demo">Simulated delivery</span><h1 style="margin-top:12px">Order ${o.id}</h1><p class="mute">${esc(m.name)} → ${esc(S.user?.addr||'your address')}</p>
+ <div class="card"><div class="row sp"><b id="tSt">${STAT[o.st]}</b><span class="tiny" id="tEta">${o.st>=4?'Delivered':o.st===5?'':'Estimated '+eta+' min from placing (distance-based estimate)'}</span></div>
+ <div class="route" aria-hidden="true"><span class="end" style="left:0">Shop</span><span class="end" style="right:0">You</span><div class="ln"></div><div class="rd" id="rider" style="left:${[2,8,30,62,92,2][o.st]}%"></div></div>
+ <div class="track">${STAT.slice(0,5).map((s,i)=>`<div class="tstep ${o.st===5?'':i<o.st?'done':i===o.st?'now':''}"><span class="dot"></span><span>${s}</span></div>`).join('')}</div>
+ ${o.st<2?`<button class="btn gh sm" data-act="cancel" data-id="${o.id}">Cancel order</button>`:''}${o.st===5?'<p class="mute">Cancelled. Points used were refunded to your wallet.</p>':''}</div></div>
+ <div class="card"><h3>Items</h3>${o.items.map(i=>`<div class="row sp small"><span>${i.n} × ${esc(i.name)}</span><span>${inr(i.price*i.n)}</span></div>`).join('')}<hr style="border-color:var(--line)"><div class="row sp"><span>Delivery</span><span>${inr(DELIV)}</span></div><div class="row sp"><b>Total</b><b>${inr(o.total)}</b></div><div class="row sp small mute"><span>Paid with points</span><span>${o.pts} pts</span></div><div class="row sp small mute"><span>${esc(o.pay)}</span><span>${inr(o.cash)}</span></div><a class="btn gh sm" style="margin-top:14px" href="#/express">Back to EcoExpress</a></div></div></section>`};
+function tick(){let ch=false;for(const o of S.orders){if(o.st<4&&Date.now()-o.t>(o.st+1)*9000){o.st++;ch=true;note('Order '+o.id+': '+STAT[o.st])}}if(ch){save();const h=location.hash;if(h.startsWith('#/track/')||h==='#/express'||h.startsWith('#/app'))route()}}
+
+/* ---------- business ---------- */
+pages.business=()=>`
+<section class="band deep"><div class="in"><span class="pill">Partnerships</span><h1 style="margin-top:12px">Segregation you can prove</h1><p class="mute" style="font-size:18px">Bulk waste generators must now segregate and report their waste. EcoReward gives you the machine, the weight records and a reward programme people want to use.</p></div></section>
+<section class="band"><div class="in grid">${[['College partnerships','Machines in canteens and hostels, points students spend on campus, data for your sustainability report.'],['Apartment installations','For complexes of 100+ flats that count as bulk generators in Bengaluru.'],['Corporate campuses','Cafeteria units with ESG-ready reports by building and floor.'],['Municipal partnerships','Public-space pilots with the city once campus pilots prove reliability.'],['Recycling partners','Clean, weighed, single-stream material delivered to authorised recyclers.'],['Brand sponsors','Fund rewards and reach students and residents; support EPR collection goals.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mute">${b}</p></div>`).join('')}</div></section>
+<section class="band alt"><div class="in two" style="align-items:start"><div><h2>Request a pilot</h2><p class="mute">We are looking for one campus and one apartment complex in Bengaluru for a free 3-month pilot. You get daily data and a report; we learn what to fix.</p><p class="tiny">Demo form: your request is saved in this browser only and no email is sent.</p><div id="leadList"></div></div>
+<form class="card" id="leadForm" novalidate><label for="ln">Your name</label><input id="ln" required autocomplete="name"><label for="lo">Organisation</label><input id="lo" required><label for="lt">Type</label><select id="lt"><option>College</option><option>Apartment complex</option><option>Corporate campus</option><option>Municipal body</option><option>Recycler</option><option>Brand sponsor</option></select><label for="le">Email</label><input id="le" type="email" required autocomplete="email"><label for="lm">Message</label><textarea id="lm" rows="3"></textarea><button class="btn" style="margin-top:16px" type="submit">Send request</button></form></div></section>`;
+const leadList=()=>S.leads.length?`<h3 style="margin-top:20px">Saved requests</h3>${S.leads.map(l=>`<div class="card small" style="margin-bottom:8px"><b>${esc(l.org)}</b> · ${esc(l.type)}<div class="tiny">${esc(l.name)} · ${fmt(l.t)}</div></div>`).join('')}`:'';
+
+/* ---------- investors ---------- */
+pages.investors=()=>`
+<section class="band deep"><div class="in"><span class="pill">Investor overview · pre-revenue</span><h1 style="margin-top:12px">Compliance-grade segregation, paid for monthly</h1><p class="mute" style="font-size:18px">EcoReward sells sorting, weight records and engagement to bulk waste generators as a service. Hardware is the means, not the product.</p></div></section>
+<section class="band"><div class="in grid">${[['Problem','Mixed waste cannot be recycled well, and generators have no proof of segregation now that the law requires it.'],['Solution','A machine that sorts each item at the point of disposal, weighs it, and rewards the person who dropped it.'],['Technology','Edge AI vision, IoT sensors, an idempotent reward ledger and live dashboards.'],['Business model','Monthly fee per unit, compliance reports, sponsor-funded rewards and a share of EcoExpress orders.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mute">${b}</p></div>`).join('')}</div></section>
+<section class="band alt"><div class="in two"><div><h2>Market opportunity</h2><p>Bengaluru has around 50,000 bulk waste generators, and only about 2,000 had arrangements with authorised vendors, according to the state minister for Greater Bengaluru development.</p><p class="tiny">Source: <a href="https://theprint.in/india/bengaluru-waste-overhaul-to-boost-collection-capacity-ensure-citizen-participation/3052492/">ThePrint</a>. The 2026 rules define bulk generators as 20,000 sq m+ buildings, 40,000 litres/day of water or 100 kg/day of waste; city rules add 100+ flat apartments (<a href="https://www.deccanherald.com/india/karnataka/bengaluru/new-waste-rules-old-problems-bengalurus-4-bin-plan-faces-early-heat-3988267">Deccan Herald</a>).</p></div>
+<div><div class="big">≈50,000</div><div class="mute">bulk waste generators in Bengaluru</div><div class="big" style="margin-top:16px">≈2,000</div><div class="mute">with authorised vendor arrangements</div></div></div></section>
+<section class="band"><div class="in"><h2>Unit economics per machine</h2><p class="tiny">All figures are estimates for a service model, not results. They will be replaced with pilot data.</p><div class="tw"><table><thead><tr><th></th><th>Pessimistic</th><th>Realistic</th><th>Optimistic</th></tr></thead><tbody>${[['Build + install cost','₹2,00,000','₹1,50,000','₹1,20,000'],['Monthly fee','₹5,000','₹8,000','₹10,000'],['Sponsorship / month','₹0','₹0','₹3,000'],['Operating cost / month','₹2,000','₹1,500','₹1,500'],['Contribution / month','₹3,000','₹6,500','₹11,500'],['Payback','67 months','23 months','10 months']].map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mute small">The pessimistic case does not work; the first pilot exists to find out which case is real.</p></div></section>
+<section class="band alt"><div class="in two" style="align-items:start"><div><h2>Competitive position</h2><div class="tw"><table><thead><tr><th>Company</th><th>What they do</th><th>Gap</th></tr></thead><tbody>${[['TrashCon (Bengaluru)','Bulk mixed-waste segregation after collection','No point-of-disposal sorting or user rewards'],['Reverse vending machines','PET bottle collection with rewards','One material only'],['CleanRobotics (USA)','AI sorting bin for offices','Priced and built for US sites'],['Bigbelly (USA)','Solar compactor with fill sensing','No sorting']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+<div><h2>Roadmap</h2>${[['Stage 1','Desk prototype and trained classifier'],['Stage 2','Full-size prototype, dashboard and QR rewards'],['Stage 3','Paid 3-month campus pilot'],['Stage 4','Five units, safety review, grant funding'],['Stage 5','Contract manufacturing and city expansion']].map(([a,b],i)=>`<div class="row" style="margin-bottom:10px"><span class="pill">${a}</span><span class="${i<1?'':'mute'}">${b}</span></div>`).join('')}<p class="tiny">Currently at Stage 1.</p>
+<h3 style="margin-top:24px">Contact</h3><p class="mute">D Shivaramkrishna, founder · Bengaluru · <a href="#/business">Send a message through the partnership form</a></p></div></div></section>`;
+
+/* ---------- customer app ---------- */
+let appTab='Overview';
+pages.app=()=>{if(!S.user)return `<section class="band deep"><div class="in two"><div><span class="pill">Demo account</span><h1 style="margin-top:12px">Your EcoReward wallet</h1><p class="mute">Create a demo account to try deposits, points and EcoExpress. It lives only in this browser; the real app will use phone OTP sign-in.</p></div>
+<form class="card" id="signForm"><label for="un">Name</label><input id="un" required autocomplete="name"><label for="uc">College or apartment</label><input id="uc" placeholder="Optional"><label for="uh">Home area</label><select id="uh">${Object.entries(LOC).map(([k,v])=>`<option value="${k}">${v.l}, ${v.c} (${v.d})</option>`).join('')}</select><button class="btn" style="margin-top:16px" type="submit">Create demo account</button><p class="tiny" style="margin-top:10px">No password is stored. You start with 0 points.</p></form></div></section>`;
+ const tabs=['Overview','Scan & return','Impact','Badges','Machines','Leaderboard','Orders','Coupons','Referral','Notifications','Support'];
+ return `<section class="band" style="padding-bottom:0"><div class="in"><div class="row sp"><h1 style="margin:0">Hi, ${esc(S.user.name)}</h1><div class="row"><span class="demo">Demo data</span><button class="btn gh sm" data-act="signout">Sign out</button></div></div>
+ <div class="tabs" role="tablist" style="margin-top:20px">${tabs.map(t=>`<button class="tab ${t===appTab?'on':''}" data-act="tab" data-t="${t}" role="tab">${t}</button>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="in">${appBody()}</div></section>`};
+function appBody(){const kg=m=>S.deposits.filter(d=>d.ok&&d.mat===m).reduce((a,d)=>a+d.g,0)/1000;
+ if(appTab==='Overview'){const ms=new Date();ms.setDate(1);ms.setHours(0,0,0,0);const bl=badgeList(),earned=bl.filter(b=>b.done);return `<div class="two" style="align-items:stretch"><div class="wallet"><div class="row sp"><span class="mute">EcoPoints balance</span><span class="tiny">1 pt = ₹${POINT_VALUE.toFixed(2)}</span></div><div class="big" style="font-size:56px;color:#fff;margin:10px 0">${bal()}</div><div class="mute">Worth ${inr(bal()*POINT_VALUE)} on EcoExpress</div><div style="margin-top:16px">${levelBar()}</div>
+ <div class="row" style="margin-top:18px"><button class="btn" data-act="scanOpen">Scan and return</button><button class="btn gh" data-act="tab" data-t="Machines">Find a machine</button><a class="btn gh" href="#/express">Spend points</a></div></div>
+ <div class="card row" style="align-items:center"><div>${qrSVG(S.user.id)}</div><div><b>Your member code</b><p class="mute small">At the machine, scan its QR from this app, or show this code on its screen.</p><p class="tiny">Demo pattern, not a scannable code.</p></div></div></div>
+ <div class="row sp" style="margin-top:28px"><h3 style="margin:0">This month</h3><button class="btn gh sm" data-act="tab" data-t="Impact">All impact</button></div><div class="grid imps" style="margin-top:12px">${impactCards(+ms)}</div>
+ <div class="row sp" style="margin-top:28px"><h3 style="margin:0">Badges · ${earned.length} of ${bl.length} earned</h3><button class="btn gh sm" data-act="tab" data-t="Badges">All badges</button></div><div class="badges" style="margin-top:12px">${earned.slice(-2).concat(bl.filter(b=>!b.done).slice(0,4-Math.min(2,earned.length))).map(badgeTile).join('')}</div>
+ <h3 style="margin-top:28px">Wallet history</h3>${ledgerTable()}`}
+ if(appTab==='Impact'){const v=vdeps(),kgM={};v.forEach(d=>kgM[d.smat]=(kgM[d.smat]||0)+d.g/1000);const co2=Object.entries(kgM).reduce((a,[k,x])=>a+x*(CO2[k]||0),0),tk=Object.values(kgM).reduce((a,b)=>a+b,0);
+  return `<h3>All time</h3><div class="grid imps">${impactCards(0)}</div><div class="grid" style="margin-top:16px"><div class="card"><div class="tiny">Total recycled</div><div class="stat">${tk.toFixed(2)} kg</div><div class="tiny">${v.length} verified items</div></div><div class="card"><div class="tiny">CO₂e avoided (estimate)</div><div class="stat">${co2.toFixed(2)} kg</div><div class="tiny">Uses demo factors in kg CO₂e per kg (${Object.entries(CO2).map(([k,x])=>MNAME[k]+' '+x).join(', ')}). They are placeholders, to be replaced with published lifecycle figures.</div></div><div class="card"><div class="tiny">Eco score, all time</div><div class="stat">${myLife()}</div>${levelBar()}</div></div>`}
+ if(appTab==='Badges'){const bl=badgeList();return `<div class="card" style="max-width:560px;margin-bottom:20px">${levelBar()}<p class="tiny" style="margin-top:8px">Levels come from your all-time eco score; badges from your verified deposits. Neither can be bought with EcoPoints.</p></div><h3>Earned</h3><div class="badges">${bl.filter(b=>b.done).map(badgeTile).join('')||'<p class="mute">None yet. Your first verified deposit earns First drop.</p>'}</div><h3 style="margin-top:24px">Still to earn</h3><div class="badges">${bl.filter(b=>!b.done).map(badgeTile).join('')}</div>`}
+ if(appTab==='Machines')return machinesTab();
+ if(appTab==='Scan & return')return `<div class="card wallet" style="margin-bottom:20px"><div class="row sp"><div><h3 style="margin:0">Scan and return</h3><p class="mute small" style="margin:6px 0 0">Scan the QR on a machine, drop your items, see your points instantly.</p></div><button class="btn" data-act="scanOpen">Start scanning</button></div></div><div class="two" style="align-items:start"><div class="card"><h3>Test tools: single deposit</h3><p class="tiny">No machine is connected. This runs the same steps the real machine will: classify, weigh, check the reward pool, credit points once.</p><label for="dm">Machine</label><select id="dm">${S.machines.map(m=>`<option ${m.on?'':'disabled'}>${m.id} · ${esc(m.site)}${m.on?'':' (offline)'}</option>`).join('')}</select><label for="di">Item</label><select id="di">${ITEMS.map((x,i)=>`<option value="${i}">${x[0]} (~${x[2]} g)</option>`).join('')}</select><label class="row" style="color:var(--ink);gap:8px"><input id="dt" type="checkbox" style="width:auto;min-height:0"> Simulate a tampered weight (fraud test)</label><div class="row" style="margin-top:12px"><button class="btn" data-act="deposit">Scan QR and drop item</button><button class="btn gh" data-act="replay">Replay last deposit (fraud test)</button></div><div id="dres" style="margin-top:14px"></div></div>
+ <div><h3>Deposit history</h3>${S.deposits.length?`<div class="tw"><table><thead><tr><th>Time</th><th>Item</th><th>Result</th><th>Points</th></tr></thead><tbody>${S.deposits.slice().reverse().slice(0,15).map(d=>`<tr><td>${fmt(d.t)}</td><td>${esc(d.name)}</td><td>${d.status==='verified'?MAT[d.mat].n+' · '+d.conf+'%':d.status==='flagged'?'Held for review':'Rejected'}${d.reason?'<div class="tiny">'+esc(d.reason)+'</div>':''}</td><td>${d.pts}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">No deposits yet.</p>'}
+ <p class="tiny">Reward pool remaining: ${inr(S.pool)} · Points outstanding: ${inr(liability())}</p></div></div>`;
+ if(appTab==='Orders')return orderList()+'<a class="btn gh sm" href="#/express">Shop on EcoExpress</a>';
+ if(appTab==='Coupons')return `<div class="grid">${[['₹50 off at Campus Corner','500 points','m1'],['Free tea at a partner café','150 points','m2'],['10% off stationery','200 points','m3']].map(([a,b])=>`<div class="card"><b>${a}</b><div class="tiny">${b} · demo partner coupon</div><button class="btn sm" style="margin-top:10px" data-act="coupon" data-c="${a}" data-p="${parseInt(b)}">Redeem</button></div>`).join('')}</div>${(S.user.coupons||[]).length?`<h3 style="margin-top:24px">Your coupons</h3>${S.user.coupons.map(c=>`<div class="card small" style="margin-bottom:8px"><b>${esc(c.name)}</b> · code ${c.code}<div class="tiny">Redeemed ${fmt(c.t)}</div></div>`).join('')}`:''}`;
+ if(appTab==='Leaderboard'){const D=data();return `${myPanel(D)}<div class="row" style="margin-top:20px"><a class="btn" href="#/leaderboard">Open full leaderboard</a><div style="min-width:240px"><label for="homeSel">Home area (used until your deposits show where you recycle)</label><select id="homeSel">${Object.entries(LOC).map(([k,v])=>`<option value="${k}" ${k===S.user.home?'selected':''}>${v.l}, ${v.c}</option>`).join('')}</select></div></div><p class="tiny" style="margin-top:8px">Your city is detected from the machines you use most in the last 30 days. Deposits always count where they were made, so changing city never moves old scores.</p>`}
+ if(appTab==='Referral')return `<div class="card" style="max-width:560px"><h3>Invite friends</h3><p class="mute">Share your code. When a friend's first item is accepted, you both get 20 sponsor-funded points (proposed rule).</p><div class="big" style="font-size:32px">${S.user.ref}</div><button class="btn gh sm" style="margin-top:12px" data-act="copyref">Copy code</button></div>`;
+ if(appTab==='Notifications')return S.notes.length?S.notes.map(n=>`<div class="card small" style="margin-bottom:8px">${esc(n.text)}<div class="tiny">${fmt(n.t)}</div></div>`).join(''):'<p class="mute">No notifications yet.</p>';
+ return `<div class="two" style="align-items:start"><div><h3>Help</h3>${[['My item was rejected','The machine rejects items it is not sure about, so no bin gets contaminated. Try one clean item at a time.'],['Points did not arrive','Points are credited once per accepted item. Check Wallet history; if it is missing, contact support with the time and machine ID.'],['Do points expire?','Under the proposed rules, 12 months after they are earned.']].map(([a,b])=>`<details class="card" style="margin-bottom:8px"><summary><b>${a}</b></summary><p class="mute small" style="margin-top:8px">${b}</p></details>`).join('')}</div><div class="card"><h3>Contact support</h3><p class="mute small">Demo: messages are not sent anywhere.</p><label for="sm">Message</label><textarea id="sm" rows="4"></textarea><button class="btn" style="margin-top:12px" data-act="support">Send</button></div></div>`}
+function ledgerTable(){return S.ledger.length?`<div class="tw"><table><thead><tr><th>Time</th><th>Entry</th><th>Points</th></tr></thead><tbody>${S.ledger.slice().reverse().slice(0,12).map(e=>`<tr><td>${fmt(e.t)}</td><td>${esc(e.text)}</td><td style="color:${e.pts<0?'var(--warn)':'var(--mint)'}">${e.pts>0?'+':''}${e.pts}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">No entries yet. Simulate a deposit to earn your first points.</p>'}
+let lastDep=null,depSel={m:0,i:0};
+function processItem(it,mid,tamper,ses){const mach=S.machines.find(m=>m.id===mid);const conf=tamper?80+Math.floor(Math.random()*19):70+Math.floor(Math.random()*29);const id='D'+Date.now()+Math.floor(Math.random()*1000);let g=Math.round(it[2]*(0.85+Math.random()*0.3));if(tamper)g*=6;
+ const rec={id,uid:S.user.id,t:Date.now(),name:it[0],mat:it[1],smat:it[3],ok:conf>=75,conf,g,pts:0,m:mid,loc:mach.loc,token:ses.token,status:'verified',reason:''};
+ if(Date.now()>ses.exp){rec.status='rejected';rec.reason='QR session expired'}
+ else if(!rec.ok){rec.status='rejected';rec.reason='confidence '+conf+'% is below 75%'}
+ else if(g>it[2]*2.5||g<it[2]*0.4){rec.status='flagged';rec.reason='weight '+g+' g does not match a '+it[0].toLowerCase()}
+ else if(S.deposits.filter(d=>Date.now()-d.t<60000).length>=12){rec.status='flagged';rec.reason='more than 12 items in one minute'}
+ S.deposits.push(rec);audit('machine '+mid,'deposit '+rec.status,id+(rec.reason?' · '+rec.reason:''));
+ const msg=rec.status==='rejected'?`<b style="color:var(--warn)">Rejected</b> · ${esc(rec.reason)}. Item goes to the reject path; no points, no eco score.`:rec.status==='flagged'?`<b style="color:var(--warn)">Held for review</b> · ${esc(rec.reason)}. It counts for points and rankings only after an operator approves it.`:payDeposit(rec);
+ lastDep=rec;note(rec.status==='verified'?`+${rec.pts} EcoPoints for ${it[0]}`:`${it[0]}: ${rec.status}`);save();return {rec,msg}}
+function rankToast(before){const after=myCityRank();if(after&&after!==before)toast(before?`This month you moved ${after<before?'up':'down'} to #${after} in ${LOC[data().U[S.user.id].now].c}`:`You entered this month's ${LOC[data().U[S.user.id].now].c} leaderboard at #${after}`)}
+const newSes=mid=>({token:'QR'+Math.random().toString(36).slice(2,10).toUpperCase(),exp:Date.now()+120000,mid});
+function deposit(){depSel={m:$('#dm').selectedIndex,i:+$('#di').value};const it=ITEMS[+$('#di').value];const mid=$('#dm').value.split(' ')[0];const res=$('#dres');const tamper=$('#dt').checked;const ses=newSes(mid);
+ res.innerHTML=`<p class="mute">QR session ${ses.token} opened at ${mid}… camera capture… classifying…</p>`;
+ setTimeout(()=>{const before=myCityRank();const {rec,msg}=processItem(it,mid,tamper,ses);route();rankToast(before);
+  const r2=$('#dres');if(r2)r2.innerHTML=`<p>${msg}</p><p class="tiny">Simulated result. Deposit ID ${rec.id} · QR session ${ses.token} (2-minute expiry).</p>`},700)}
+function payDeposit(rec){const pts=Math.max(1,Math.round(MAT[rec.mat].pts*rec.g/1000));const sc=Math.round(rec.g/1000*S.cfg.w[rec.smat]*10)/10;let out;
+ if(pts*POINT_VALUE>S.pool)out=`<b style="color:var(--mint)">${MAT[rec.mat].n}</b> · verified · eco score +${sc}. The reward pool is empty, so spendable EcoPoints are paused.`;
+ else{if(credit('dep-'+rec.id,pts,'earn',`${rec.name} · ${MAT[rec.mat].n} · ${rec.g} g`)){S.pool-=pts*POINT_VALUE;rec.pts=pts;audit('system','EcoPoints credited',rec.id+' +'+pts)}out=`<b style="color:var(--mint)">${MAT[rec.mat].n}</b> · confidence ${rec.conf}% · ${rec.g} g · <b>+${pts} EcoPoints</b> · eco score +${sc}`}
+ const m=S.machines.find(x=>x.id===rec.m);if(m)m.fill[rec.mat]=Math.min(100,m.fill[rec.mat]+2);bonusCheck(rec);return out}
+
+/* ---------- operator ---------- */
+let simOn=false,simT=null,logs=[];
+pages.operator=()=>`<section class="band deep" style="padding-bottom:24px"><div class="in row sp"><div><span class="pill">Operator console</span><h1 style="margin-top:12px">Machines</h1><p class="mute">Live view of every machine. Right now the data comes from the device simulator, not real hardware.</p></div>
+<div class="card small"><b>Device simulator</b><p class="mute">Publishes telemetry the way a real ESP32 will over MQTT.</p><button class="btn ${simOn?'gh':''}" data-act="sim">${simOn?'Stop simulator':'Start simulator'}</button></div></div></section>
+<section class="band" style="padding-top:24px"><div class="in two" style="align-items:start"><div class="mach">${S.machines.map(m=>`<div class="card"><div class="row sp"><div><b>${m.id}</b> <span class="demo">simulated</span><div class="tiny">${esc(m.site)}</div></div><span class="pill" style="${m.on?'':'background:#3a1a16;color:#f3a196'}">${m.on?'Online':'Offline'}</span></div>
+ ${Object.entries(MAT).map(([k,v])=>`<div style="margin-top:10px"><div class="row sp small"><span>${v.n}</span><span style="color:${m.fill[k]>=85?'var(--bad)':'inherit'}">${Math.round(m.fill[k])}%</span></div><div class="bar"><i style="width:${m.fill[k]}%;background:${v.c}"></i></div></div>`).join('')}
+ <div class="row sp tiny" style="margin-top:10px"><span>Motor: ${m.motor} · ${m.on?m.temp+' °C':'no data'}</span><span>Last seen ${fmt(m.last)}</span></div>
+ <div class="row" style="margin-top:10px"><button class="btn gh sm" data-act="empty" data-id="${m.id}">Log emptying</button><button class="btn gh sm" data-act="power" data-id="${m.id}">${m.on?'Mark offline':'Bring online'}</button></div></div>`).join('')}</div>
+ <div><h3>Alerts</h3>${alerts()}<h3 style="margin-top:20px">MQTT message log</h3><div class="log" id="mlog" aria-live="off">${esc(logs.join('\n'))||'Start the simulator to see messages.'}</div>
+ <h3 style="margin-top:20px">Maintenance log</h3>${S.maint.length?S.maint.slice().reverse().slice(0,8).map(x=>`<div class="small mute">${fmt(x.t)} · ${esc(x.text)}</div>`).join(''):'<p class="mute small">No entries yet.</p>'}</div></div></section>${opExtra()}`;
+function opExtra(){const D=data();const G={};D.deps.filter(d=>d.status==='flagged').forEach(d=>{const k=d.u+'|'+d.reason;(G[k]=G[k]||[]).push(d)});const q=Object.values(G).sort((x,y)=>y[0].t-x[0].t).slice(0,15);
+ return `<section class="band alt"><div class="in two" style="align-items:start"><div><h2>Verification queue</h2><p class="mute">Deposits held as suspicious, grouped by user and reason. They earn no points and no eco score until approved.</p>${q.length?q.map(g=>{const d=g[0],u=D.U[d.u],kg=g.reduce((a,x)=>a+x.kg,0);return `<div class="card" style="margin-bottom:10px"><div class="row sp"><div><b>${esc(u?u.name:d.u)}</b>${u&&u.demo?' <span class="demo">demo</span>':''}<div class="tiny">${g.length} deposit${g.length>1?'s':''} · ${fmt(g[g.length-1].t)}${g.length>1?' to '+fmt(d.t):''} · ${MNAME[d.smat]} · ${(kg*1000).toFixed(0)} g · ${esc(LOC[d.loc].l)}</div><div class="small" style="color:var(--warn)">${esc(d.reason||'flagged')}</div></div><div class="row"><button class="btn sm" data-act="review" data-ids="${g.map(x=>x.id).join(',')}" data-v="ok">Approve${g.length>1?' all':''}</button><button class="btn gh sm" data-act="review" data-ids="${g.map(x=>x.id).join(',')}" data-v="no">Reject${g.length>1?' all':''}</button></div></div></div>`}).join(''):'<p class="mute">Nothing waiting for review.</p>'}</div>
+ <div><h2>Scoring settings</h2><p class="mute small">Points per kg for each material and the anti-farming limits. Saving recalculates every leaderboard from the deposit records.</p><div class="card"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px">${Object.keys(MNAME).map(k=>`<div><label for="w_${k}">${MNAME[k]}</label><input id="w_${k}" type="number" min="0" value="${S.cfg.w[k]}"></div>`).join('')}<div><label for="c_cap">Daily cap</label><input id="c_cap" type="number" min="1" value="${S.cfg.cap}"></div><div><label for="c_day">Per active day</label><input id="c_day" type="number" min="0" value="${S.cfg.day}"></div><div><label for="c_q">Quality share %</label><input id="c_q" type="number" min="0" max="100" value="${Math.round(S.cfg.quality*100)}"></div></div>
+ <label class="row" style="color:var(--ink);gap:8px;margin-top:14px"><input id="c_comm" type="checkbox" style="width:auto;min-height:0" ${S.cfg.community?'checked':''}> Include generated demo community (160 sample users)</label><button class="btn" style="margin-top:14px" data-act="cfgsave">Save and recalculate</button></div>
+ <h3 style="margin-top:24px">Audit log</h3><div class="log" style="height:200px">${esc(S.audit.slice(0,60).map(x=>`${fmt(x.t)}  ${x.actor}  ${x.action}  ${x.ref}`).join('\n'))||'No entries yet.'}</div></div></div></section>`}
+function alerts(){const a=[];S.machines.forEach(m=>{if(!m.on)a.push(`${m.id} offline since ${fmt(m.last)}`);Object.entries(m.fill).forEach(([k,v])=>{if(v>=85)a.push(`${m.id} ${MAT[k].n} bin ${Math.round(v)}% full`)});if(m.motor==='fault')a.push(`${m.id} motor fault`)});return a.length?a.map(x=>`<div class="card small" style="margin-bottom:8px;border-color:#5a3a1a">${esc(x)}</div>`).join(''):'<p class="mute small">No alerts.</p>'}
+function simStep(){S.machines.forEach(m=>{if(!m.on)return;const k=['plastic','paper','wet'][Math.floor(Math.random()*3)];m.fill[k]=Math.min(100,m.fill[k]+Math.random()*4);m.temp=29+Math.round(Math.random()*5);m.motor=Math.random()<0.02?'fault':(m.motor==='fault'&&Math.random()<0.5?'ok':m.motor);m.last=Date.now();
+ logs.push(`ecoreward/machines/${m.id}/telemetry ${JSON.stringify({fill:Object.fromEntries(Object.entries(m.fill).map(([a,b])=>[a,Math.round(b)])),temp:m.temp,motor:m.motor})}`)});logs=logs.slice(-60);save();if(location.hash==='#/operator'){route();const l=$('#mlog');if(l)l.scrollTop=l.scrollHeight}}
+
+/* ---------- leaderboard engine ----------
+   Mirrors the server-side design: scores are computed only from verified deposit records,
+   grouped by the location of the machine where each deposit happened. */
+const DAYMS=864e5;
+const dayIdx=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/DAYMS);
+const weekIdx=t=>Math.floor((dayIdx(t)+3)/7);
+function winStart(p,ref){if(p==='all')return 0;const d=new Date(ref);d.setHours(0,0,0,0);if(p==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));if(p==='month')d.setDate(1);if(p==='year')d.setMonth(0,1);return +d}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let COMM=null;
+function community(){if(COMM)return COMM;const r=rng(20261212),end=Date.now();
+ const F=['Ananya','Karthik','Fathima','Rahul','Divya','Mohan','Priya','Arjun','Sneha','Vikram','Lakshmi','Imran','Kavya','Suresh','Meera','Naveen','Pooja','Sameer','Bhavana','Ravi','Nisha','Tejas','Asha','Manoj','Shreya','Harish','Deepa','Varun','Swathi','Abdul','Chaitra','Kiran'],L='ABCDGHKMNPRSTV';
+ const locs=Object.keys(LOC),wts=[.25,.2,.15,.15,.13,.12];const pick=()=>{let x=r(),a=0;for(let i=0;i<locs.length;i++){a+=wts[i];if(x<a)return locs[i]}return locs[0]};
+ const GR={plastic:[10,40],paper:[50,250],cardboard:[100,400],metal:[15,40],glass:[150,400],ewaste:[100,600],wet:[50,300]};
+ const users=[],deps=[];
+ for(let i=0;i<160;i++){const home=pick(),u={id:'C'+i,name:F[Math.floor(r()*F.length)]+' '+L[Math.floor(r()*L.length)]+'.',home,demo:true,joined:end-Math.floor(20+r()*100)*DAYMS};users.push(u);
+  const a=r(),per=a<.25?.06:a<.6?.4:a<.9?1.1:2.4,stop=a<.18?end-(15+Math.floor(r()*40))*DAYMS:end;
+  for(let d=0;d<90;d++){const n=Math.min(6,Math.floor(per*(.4+1.2*r())+r()));for(let k=0;k<n;k++){const t=end-d*DAYMS-Math.floor(r()*DAYMS*.6);if(t<u.joined||t>stop)continue;
+   const x=r(),m=x<.38?'plastic':x<.62?'paper':x<.74?'cardboard':x<.78?'metal':x<.8?'glass':x<.81?'ewaste':'wet',[lo,hi]=GR[m],y=r();
+   deps.push({id:`CD${i}-${d}-${k}`,u:u.id,t,smat:m,kg:(lo+r()*(hi-lo))/1000,loc:r()<.9?home:pick(),status:y<.03?'rejected':y<.045?'flagged':'verified',reason:y<.03?'low confidence':y<.045?'weight does not match item type':'',src:['metal','glass','ewaste'].includes(m)?'collection drive':'machine'})}}}
+ for(let k=0;k<24;k++)deps.push({id:'CDX7-'+k,u:'C7',t:end-DAYMS+k*20000,smat:'plastic',kg:.03,loc:users[7].home,status:'flagged',reason:'24 deposits in 8 minutes',src:'machine'});
+ return COMM={users,deps}}
+function data(){const c=S.cfg.community?community():{users:[],deps:[]};const users=c.users.slice(),deps=c.deps.map(d=>d.status==='flagged'&&S.reviews[d.id]?{...d,status:S.reviews[d.id]==='ok'?'verified':'rejected'}:d);
+ if(S.user){users.push({id:S.user.id,name:S.user.name,home:S.user.home,me:true,joined:S.user.joined||0});S.deposits.forEach(d=>deps.push({id:d.id,u:S.user.id,t:d.t,smat:d.smat,kg:d.g/1000,loc:d.loc,status:d.status,reason:d.reason,src:'machine'}))}
+ const bon=S.user?S.bonuses.map(b=>({...b,u:S.user.id})):[];const U={};users.forEach(u=>U[u.id]=u);
+ const cnt={},cut=Date.now()-30*DAYMS;deps.forEach(d=>{if(d.status==='verified'&&d.t>cut){const k=d.u+'|'+d.loc;cnt[k]=(cnt[k]||0)+1}});
+ users.forEach(u=>{let best=u.home,bn=0;for(const l in LOC){const n=cnt[u.id+'|'+l]||0;if(n>bn){bn=n;best=l}}u.now=best});
+ return {users,deps,bon,U}}
+const inArea=(loc,lvl,val)=>lvl==='w'||LOC[loc][lvl]===val;
+function lbRows(D,period,lvl,val,cut){const t1=cut||Date.now(),t0=winStart(period,t1),W=S.cfg.w,acc={};
+ for(const d of D.deps){if(d.t<t0||d.t>t1||!inArea(d.loc,lvl,val))continue;const a=acc[d.u]||(acc[d.u]={u:d.u,byDay:{},kg:0,n:0,rej:0,plastic:0,last:0,B:0});
+  if(d.status==='rejected'){a.rej++;continue}if(d.status!=='verified')continue;const day=dayIdx(d.t);a.byDay[day]=(a.byDay[day]||0)+d.kg*(W[d.smat]||0);a.kg+=d.kg;a.n++;if(d.smat==='plastic')a.plastic+=d.kg;if(d.t>a.last)a.last=d.t}
+ for(const b of D.bon){if(b.t>=t0&&b.t<=t1&&inArea(b.loc,lvl,val)&&acc[b.u])acc[b.u].B+=b.pts}
+ const rows=Object.values(acc).filter(a=>a.n>0).map(a=>{let Dp=0;const wk={};for(const k in a.byDay){Dp+=Math.min(S.cfg.cap,a.byDay[k]);const w=Math.floor((+k+3)/7);wk[w]=(wk[w]||0)+1}
+  let K=0;for(const w in wk)K+=Math.min(S.cfg.weekDays,wk[w])*S.cfg.day;const q=a.n/(a.n+a.rej),C=S.cfg.quality*Dp*q;return {...a,D:Dp,C,K,score:Math.round(Dp+C+K+a.B)}});
+ rows.sort((x,y)=>y.score-x.score||y.kg-x.kg||x.last-y.last);rows.forEach((r,i)=>r.rank=i+1);return rows}
+const valOf=(u,lvl)=>lvl==='w'?'World':LOC[u.now||u.home][lvl];
+const LVLT={l:'Locality',c:'City',d:'District',s:'State',n:'National',w:'World'};
+function tierOf(s){let t=TIERS[0];for(const x of TIERS)if(s>=x[1])t=x;return t}
+function avatar(u){let h=0;for(const c of u.name)h=(h*31+c.charCodeAt(0))>>>0;const ini=u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();return `<span class="av" style="background:hsl(${h%360} 45% 32%)" aria-hidden="true">${esc(ini)}</span>`}
+const tierH=s=>{const t=tierOf(s);return `<span class="tier" style="border-color:${t[2]};color:${t[2]}">${t[0]}</span>`};
+const mvH=m=>m==null?'<span class="mv">new</span>':m>0?`<span class="mv up">▲ ${m}</span>`:m<0?`<span class="mv dn">▼ ${-m}</span>`:'<span class="mv">–</span>';
+function myRanks(D,period){const me=D.U[S.user.id];return LEVELS.map(([lvl,label,t])=>{const val=valOf(me,lvl),rows=lbRows(D,period,lvl,val),i=rows.findIndex(r=>r.u===me.id),r=rows[i];return {lvl,label,t,val,n:rows.length,rank:r?r.rank:null,score:r?r.score:0,kg:r?r.kg:0,dep:r?r.n:0,next:r&&i>0?rows[i-1].score-r.score+1:0}})}
+function myCityRank(){if(!S.user)return null;const D=data(),me=D.U[S.user.id];const r=lbRows(D,'month','c',valOf(me,'c')).find(x=>x.u===me.id);return r?r.rank:null}
+function seasonMap(D){const m={};lbRows(D,'month','w','World').forEach(r=>m[r.u]=r.score);return m}
+function audit(actor,action,ref){S.audit.unshift({t:Date.now(),actor,action,ref});S.audit=S.audit.slice(0,200)}
+function bonusCheck(rec){if(rec.smat!=='plastic')return;const wk=weekIdx(Date.now()),key='bw-'+wk;const n=S.deposits.filter(d=>d.status==='verified'&&d.smat==='plastic'&&weekIdx(d.t)===wk).length;
+ if(n>=10&&!S.bonuses.some(b=>b.key===key)){S.bonuses.push({key,t:Date.now(),pts:50,loc:rec.loc,name:'Bottle week'});audit('system','campaign bonus +50',key);note('Bottle week complete: +50 eco score')}}
+function areaStats(D,rows,lvl,val,period){const t0=winStart(period,Date.now());const reg=D.users.filter(u=>inArea(u.now,lvl,val)&&u.joined<=Date.now()).length;let pk=0,tk=0;
+ D.deps.forEach(d=>{if(d.status==='verified'&&d.t>=t0&&inArea(d.loc,lvl,val)){tk+=d.kg;if(d.smat==='plastic')pk+=d.kg}});return {reg,act:rows.length,pk,tk,pts:rows.reduce((a,r)=>a+r.score,0),top:rows[0]}}
+function insights(D,period,lvl,val,city){const t0=winStart(period,Date.now()),cities={},mats={},nat={};let natT=0;
+ D.deps.forEach(d=>{if(d.status!=='verified'||d.t<t0)return;const c=LOC[d.loc].c;const o=cities[c]||(cities[c]={u:new Set(),kg:0});o.u.add(d.u);o.kg+=d.kg;(mats[c]=mats[c]||{})[d.smat]=(mats[c][d.smat]||0)+d.kg;nat[d.smat]=(nat[d.smat]||0)+d.kg;natT+=d.kg});
+ const cityList=Object.entries(cities).map(([c,o])=>({c,users:o.u.size,kg:o.kg,top:Object.entries(mats[c]).sort((a,b)=>b[1]-a[1])[0]})).sort((a,b)=>b.users-a.users);
+ const wk=weekIdx(Date.now()),weeks=[];for(let i=8;i>=0;i--)weeks.push({w:wk-i,n:0});D.deps.forEach(d=>{if(d.status==='verified'&&inArea(d.loc,lvl,val)){const o=weeks.find(x=>x.w===weekIdx(d.t));if(o)o.n++}});
+ const full=weeks.slice(0,8),n=full.length,mx=(n-1)/2,my=full.reduce((a,x)=>a+x.n,0)/n;let num=0,den=0;full.forEach((x,i)=>{num+=(i-mx)*(x.n-my);den+=(i-mx)**2});const slope=den?num/den:0,fc=Math.max(0,Math.round(my+slope*(n-mx)));
+ const cut=Date.now()-14*DAYMS,lastT={};D.deps.forEach(d=>{if(d.status==='verified'&&d.t>(lastT[d.u]||0))lastT[d.u]=d.t});const inactive=D.users.filter(u=>inArea(u.now,lvl,val)&&(lastT[u.id]||0)<cut).length;
+ const flagged=D.deps.filter(d=>d.status==='flagged').length;
+ const cm=mats[city]||{},ct=Object.values(cm).reduce((a,b)=>a+b,0)||1;let gap=null;for(const m of ['plastic','paper','cardboard']){const g=(nat[m]||0)/(natT||1)-(cm[m]||0)/ct;if(!gap||g>gap.g)gap={m,g}}
+ return {cityList,weeks,slope,fc,inactive,flagged,gap}}
+let LB={period:'month',level:'c',view:'harohalli'};
+pages.leaderboard=()=>{const D=data();const me=S.user?D.U[S.user.id]:null;const viewer=me||{now:LB.view,home:LB.view};const lvl=LB.level,val=valOf(viewer,lvl);
+ const rows=lbRows(D,LB.period,lvl,val),prev={};lbRows(D,LB.period,lvl,val,Date.now()-DAYMS).forEach(r=>prev[r.u]=r.rank);const sea=seasonMap(D),st=areaStats(D,rows,lvl,val,LB.period);
+ const pname=PERIODS.find(p=>p[0]===LB.period)[1].toLowerCase(),place=lvl==='w'?'worldwide':val,ttl=LVLT[lvl];
+ const row=r=>{const u=D.U[r.u];return `<tr class="${u.me?'meRow':''}"><td><b>#${r.rank}</b></td><td><div class="who">${avatar(u)}<span><b>${esc(u.name)}</b>${u.demo?' <span class="demo">demo</span>':''}${u.me?' <span class="pill">you</span>':''}</span></div></td><td>${esc(LOC[u.now].c)}</td><td><b>${r.score}</b></td><td>${r.kg.toFixed(1)} kg</td><td>${r.n}</td><td>${mvH(prev[r.u]?prev[r.u]-r.rank:null)}</td><td>${tierH(sea[r.u]||0)}</td></tr>`};
+ const myRow=me?rows.find(r=>r.u===me.id):null;const ins=insights(D,LB.period,lvl,val,LOC[viewer.now].c);const mxW=Math.max(1,...ins.weeks.map(w=>w.n),ins.fc);
+ const top3=rows.slice(0,3);
+ return `<section class="band deep" style="padding-bottom:28px"><div class="in"><div class="row sp" style="align-items:flex-end"><div><span class="pill">Season ${new Date().toLocaleString('en-IN',{month:'long',year:'numeric'})}</span><h1 style="margin-top:12px">Eco leaderboard</h1><p class="mute">Ranked only on verified deposits, by the location of the machine where they were made.</p></div>
+ ${me?'':`<div style="min-width:240px"><label for="lbView">View rankings for</label><select id="lbView">${Object.entries(LOC).map(([k,v])=>`<option value="${k}" ${k===LB.view?'selected':''}>${v.l}, ${v.c}</option>`).join('')}</select><p class="tiny"><a href="#/app">Sign in</a> to see your own ranks.</p></div>`}</div>
+ ${me?myPanel(D):''}
+ <div class="chips" style="margin-top:22px" role="group" aria-label="Time period">${PERIODS.map(([k,t])=>`<button class="chip ${k===LB.period?'on':''}" data-act="lbp" data-k="${k}">${t}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:8px" role="group" aria-label="Area">${LEVELS.map(([k,t])=>`<button class="chip ${k===lvl?'on':''}" data-act="lbl" data-k="${k}">${me?t:LVLT[k]}</button>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:28px"><div class="in"><h2>${esc(place)} · ${pname}</h2>${lvl==='w'?'<p class="tiny">All machines are in India today, so the worldwide board matches India until EcoReward launches elsewhere.</p>':''}
+ <div class="grid stats" style="margin:16px 0 28px">${[['Residents registered here',st.reg],['Active recyclers, incl. visitors',st.act],['Plastic collected',st.pk.toFixed(1)+' kg'],['All recyclables',st.tk.toFixed(1)+' kg'],['Eco score earned',st.pts.toLocaleString('en-IN')],['No. 1',st.top?esc(D.U[st.top.u].name):'—']].map(([a,b])=>`<div class="card"><div class="tiny">${a}</div><div class="stat">${b}</div></div>`).join('')}</div>
+ ${top3.length?`<div class="podium">${top3.map((r,i)=>{const u=D.U[r.u];return `<div class="pod p${i+1}"><span class="medal">${i+1}</span>${avatar(u)}<b>${esc(u.name)}</b><span class="tiny">${i===0?ttl+' champion':i===1?'Second place':'Third place'}</span><span class="stat">${r.score}</span><span class="tiny">${r.kg.toFixed(1)} kg · ${r.n} deposits</span></div>`}).join('')}</div>`:'<div class="card"><p class="mute">No verified deposits here in this period yet. The first verified deposit takes the top spot.</p></div>'}
+ ${rows.length?`<div class="tw" style="margin-top:24px"><table class="stack lb"><thead><tr><th>Rank</th><th>Name</th><th>City</th><th>Eco score</th><th>Recycled</th><th>Deposits</th><th>24 h move</th><th>Season tier</th></tr></thead><tbody>${rows.slice(0,50).map(row).join('')}${myRow&&myRow.rank>50?`<tr><td colspan="8" class="tiny">…</td></tr>`+row(myRow):''}</tbody></table></div><p class="tiny">${rows.length} ranked users. Users marked demo are generated sample accounts; switch them off in the operator console to see only real accounts.</p>`:''}</div></section>
+ <section class="band alt"><div class="in"><h2>Environmental insights</h2><p class="mute">Computed from verified deposit records only; these analytics read data and never change it.</p><div class="grid" style="margin-top:16px">
+ <div class="card"><h3>Most active city</h3>${ins.cityList[0]?`<div class="stat">${esc(ins.cityList[0].c)}</div><p class="mute small">${ins.cityList[0].users} active users, ${ins.cityList[0].kg.toFixed(1)} kg (${pname})</p>`:'<p class="mute">No data yet.</p>'}</div>
+ <div class="card"><h3>Participation trend</h3><div class="spark">${ins.weeks.slice(0,8).map(w=>`<i style="height:${Math.max(4,w.n/mxW*100)}%" title="${w.n} deposits"></i>`).join('')}<i class="fc" style="height:${Math.max(4,ins.fc/mxW*100)}%" title="Forecast ${ins.fc}"></i></div><p class="mute small">Verified deposits per week in ${esc(place)}, last 8 weeks. Linear trend ${ins.slope>=0?'+':''}${ins.slope.toFixed(1)} per week; next week forecast about ${ins.fc} (dashed).</p></div>
+ <div class="card"><h3>Needs attention</h3><p class="mute small"><b>${ins.inactive}</b> registered users in ${esc(place)} have no verified deposit in 14 days.</p><p class="mute small"><b>${ins.flagged}</b> deposits are held for review as suspicious (bursts, weight mismatches). <a href="#/operator">Review queue</a></p></div>
+ <div class="card"><h3>Recommended campaign</h3><p class="mute small">${ins.gap&&ins.gap.g>0.01?`${esc(LOC[viewer.now].c)} collects relatively little ${MNAME[ins.gap.m].toLowerCase()} compared with the national mix. Suggest a sponsor-funded ${MNAME[ins.gap.m].toLowerCase()} week.`:'Material mix matches the national average.'} ${ins.slope<0?'Participation is falling: run a re-engagement challenge for inactive users.':''}</p><p class="tiny">Rule-based suggestion from local data.</p></div></div>
+ <h3 style="margin-top:28px">Most recycled material by city</h3><div class="tw"><table class="stack"><thead><tr><th>City</th><th>Active users</th><th>Recycled</th><th>Top material</th></tr></thead><tbody>${ins.cityList.map(c=>`<tr><td>${esc(c.c)}</td><td>${c.users}</td><td>${c.kg.toFixed(1)} kg</td><td>${MNAME[c.top[0]]} (${c.top[1].toFixed(1)} kg)</td></tr>`).join('')}</tbody></table></div>
+ <button class="btn gh" style="margin-top:16px" data-act="report">Download weekly report (CSV)</button></div></section>
+ <section class="band"><div class="in two" style="align-items:start"><div><h2>How the eco score works</h2><p class="mute">Eco score ranks impact. It is separate from EcoPoints, which you spend; spending points never lowers your rank.</p>
+ <div class="card formula">Eco score = D + C + K + B<br><span class="mute small">D = verified deposit points: Σ kg × material weight, capped at ${S.cfg.cap} per day<br>C = recycling quality: ${Math.round(S.cfg.quality*100)}% × D × (accepted ÷ accepted+rejected)<br>K = consistency: ${S.cfg.day} per active day, up to ${S.cfg.weekDays} days a week<br>B = verified campaign bonuses</span></div>
+ <p class="small mute" style="margin-top:12px">Ties go to more kilograms, then to whoever reached the score first. Season tiers reset each month, like game seasons: ${TIERS.map(t=>`${t[0]} ${t[1]}+`).join(', ')}.</p></div>
+ <div><h3>Material weights (points per kg)</h3><div class="tw"><table><thead><tr><th>Material</th><th>Weight</th><th>Collected through</th></tr></thead><tbody>${Object.keys(MNAME).map(k=>`<tr><td>${MNAME[k]}</td><td>${S.cfg.w[k]}</td><td class="small mute">${['metal','glass','ewaste'].includes(k)?'Operator-verified collection drives':'EcoReward machines'}</td></tr>`).join('')}</tbody></table></div><p class="tiny">Demo weights, editable in the operator console. Real weights should come from the environmental benefit of each material.</p></div></div></section>`};
+function myPanel(D){const me=D.U[S.user.id],R=myRanks(D,LB.period),c=R.find(x=>x.lvl==='c'),sea=seasonMap(D)[me.id]||0,t=tierOf(sea),ni=TIERS.indexOf(t)+1,nt=TIERS[ni];
+ return `<div class="mine"><div class="card mineMain"><div class="row">${avatar(me)}<div><b>${esc(me.name)}</b><div class="tiny">My city: ${esc(LOC[me.now].c)} · ${esc(LOC[me.now].l)}</div></div>${tierH(sea)}</div>
+ <div class="row sp" style="margin-top:14px"><div><div class="tiny">Rank in my city</div><div class="big">${c.rank?'#'+c.rank:'—'}</div></div><div><div class="tiny">Eco score</div><div class="stat">${c.score}</div></div><div><div class="tiny">Recycled</div><div class="stat">${c.kg.toFixed(2)} kg</div></div><div><div class="tiny">Verified deposits</div><div class="stat">${c.dep}</div></div></div>
+ <p class="small mute" style="margin-top:10px">${c.rank?`Ahead of ${c.n-c.rank} users in ${esc(c.val)}. ${c.rank>1?`${c.next} more point${c.next===1?'':'s'} to reach #${c.rank-1}.`:'You are the city champion.'}`:'Make a verified deposit to enter the rankings.'}</p>
+ ${nt?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,(sea-t[1])/(nt[1]-t[1])*100)}%;background:${nt[2]}"></i></div><div class="tiny">${sea} season points · ${nt[1]-sea} to ${nt[0]}</div>`:'<div class="tiny">Top season tier reached.</div>'}</div>
+ <div class="ranks">${R.map(x=>`<div class="card"><div class="tiny">${x.t}: ${esc(x.lvl==='w'?'World':x.val)}</div><div class="stat">${x.rank?'#'+x.rank:'—'}</div><div class="tiny">of ${x.n}</div></div>`).join('')}</div></div>`}
+function lbPreview(){const D=data(),me=S.user?D.U[S.user.id]:{now:'harohalli',home:'harohalli'},city=valOf(me,'c'),rows=lbRows(D,'month','c',city).slice(0,5);
+ return `<p class="tiny">Top in ${esc(city)} this month</p>${rows.map(r=>{const u=D.U[r.u];return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="who"><b>#${r.rank}</b>${avatar(u)}<span>${esc(u.name)}${u.demo?' <span class="demo">demo</span>':''}</span></div><b>${r.score}</b></div>`}).join('')||'<p class="mute">No verified deposits yet.</p>'}<a class="btn gh sm" style="margin-top:12px" href="#/leaderboard">Open the full leaderboard</a>`}
+function reportCSV(){const D=data(),me=S.user?D.U[S.user.id]:{now:LB.view},lvl=LB.level,val=valOf(me,lvl),rows=lbRows(D,'week',lvl,val),st=areaStats(D,rows,lvl,val,'week');
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const lines=[['EcoReward weekly report',val,new Date().toLocaleDateString('en-IN')],['Registered users',st.reg],['Active users',st.act],['Plastic kg',st.pk.toFixed(2)],['All recyclables kg',st.tk.toFixed(2)],[],['Rank','Name','Demo account','Eco score','Kg','Verified deposits']].concat(rows.slice(0,50).map(r=>[r.rank,D.U[r.u].name,D.U[r.u].demo?'yes':'no',r.score,r.kg.toFixed(2),r.n]));
+ const csv=lines.map(l=>l.map(q).join(',')).join('\n');
+ (window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(dl=>{if(!dl){toast('Downloads are not available in this view');return}return dl.save({filename:'ecoreward-weekly-report.csv',data:csv}).then(()=>toast('Report saved'))}).catch(()=>toast('Download was cancelled'))}
+
+
+/* ---------- wallet upgrades: impact, levels, badges, machines, scan flow ---------- */
+const MICON={plastic:'<path d="M42 14h16v12c8 4 12 10 12 18v36H30V44c0-8 4-14 12-18z"/>',paper:'<path d="M28 14h32l14 14v58H28z"/><path d="M36 44h28M36 56h28M36 68h20" stroke="#06140d" stroke-width="4"/>',wet:'<path d="M50 12c22 14 30 34 22 52-6 14-24 22-40 14C18 70 22 44 50 12z"/>'};
+const GOAL={plastic:30,paper:20,wet:20};
+const CO2={plastic:1.5,paper:0.9,cardboard:0.9,wet:0.3};
+const LVL=[0,25,75,150,250,400,600,850,1150,1500,2000,2600];
+const MLL={harohalli:[12.68,77.47],kanakapura:[12.55,77.42],jayanagar:[12.925,77.593],kslayout:[12.905,77.555],kuvempu:[12.285,76.62],adyar:[13.006,80.257]};
+let myPos=null,scanS=null;
+function ring(p,c,big,small){const r=34,L=2*Math.PI*r;return `<svg viewBox="0 0 90 90" width="96" role="img" aria-label="${esc(big)} ${esc(small)}"><circle cx="45" cy="45" r="${r}" fill="none" stroke="#173126" stroke-width="8"/><circle cx="45" cy="45" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L*Math.min(1,p)} ${L}" transform="rotate(-90 45 45)"/><text x="45" y="47" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="700" font-family="Space Grotesk,Inter">${esc(big)}</text><text x="45" y="62" text-anchor="middle" fill="var(--mute)" font-size="10" font-family="Inter">${esc(small)}</text></svg>`}
+const vdeps=()=>S.deposits.filter(d=>d.status==='verified');
+function impactCards(since){const t0=since||0;return Object.entries(MAT).map(([k,m])=>{const ds=vdeps().filter(d=>d.mat===k&&d.t>=t0),n=ds.length,kg=ds.reduce((a,d)=>a+d.g,0)/1000;return `<div class="card imp"><div class="row" style="gap:8px"><svg viewBox="0 0 100 100" width="30" fill="${m.c}" aria-hidden="true">${MICON[k]}</svg><b>${m.n}</b></div><div class="tiny">${kg.toFixed(2)} kg</div>${ring(since?n/GOAL[k]:1,m.c,String(n),'items')}${since?`<div class="tiny">Goal ${GOAL[k]} this month</div>`:''}</div>`}).join('')}
+function myLife(){const D=data();const r=lbRows(D,'all','w','World').find(x=>x.u===S.user.id);return r?r.score:0}
+function levelOf(sc){let l=1;LVL.forEach((v,i)=>{if(sc>=v)l=i+1});const lo=LVL[l-1],hi=LVL[l];return {l,lo,hi,p:hi?(sc-lo)/(hi-lo):1}}
+function levelBar(){const sc=myLife(),L=levelOf(sc);return `<div class="row sp small"><b>Level ${L.l}</b><span class="tiny">${L.hi?`${sc} / ${L.hi} eco score to level ${L.l+1}`:'Top level'}</span></div><div class="bar" style="margin-top:6px"><i style="width:${L.p*100}%;background:var(--mint)"></i></div>`}
+function badgeList(){const v=vdeps(),pl=v.filter(d=>d.smat==='plastic').length,pk=v.filter(d=>d.smat==='paper'||d.smat==='cardboard').reduce((a,d)=>a+d.g,0)/1000,kg=v.reduce((a,d)=>a+d.g,0)/1000,days=new Set(v.map(d=>dayIdx(d.t))).size,rej=S.deposits.filter(d=>d.status==='rejected').length,cr=myCityRank();
+ const clean=v.length>=20&&rej/(v.length+rej)<0.1;
+ return [['First drop','Make your first verified deposit',Math.min(v.length,1),1,'plastic'],['Bottle starter','Recycle 10 plastic items',pl,10,'plastic'],['Bottle champion','Recycle 100 plastic items',pl,100,'plastic'],['Paper trail','Recycle 1 kg of paper or cardboard',+pk.toFixed(2),1,'paper'],['Week warrior','Recycle on 7 different days',days,7,'wet'],['Clean sorter','20 verified items with under 10% rejected',clean?20:Math.min(v.length,19),20,'paper'],['Heavy lifter','Recycle 5 kg in total',+kg.toFixed(2),5,'wet'],['City top 10','Reach the top 10 in your city this month',cr&&cr<=10?1:0,1,'plastic'],['Campaign finisher','Complete a verified campaign',Math.min(S.bonuses.length,1),1,'wet']].map(([n,d,c,g,ic])=>({n,d,c,g,ic,done:c>=g}))}
+function badgeTile(b){return `<div class="badge ${b.done?'on':''}"><span class="bico"><svg viewBox="0 0 100 100" width="34" fill="currentColor" aria-hidden="true">${MICON[b.ic]}</svg></span><b>${b.n}</b><span class="tiny">${esc(b.d)}</span>${b.done?'<span class="pill">Earned</span>':`<div class="bar" style="width:100%"><i style="width:${Math.min(100,b.c/b.g*100)}%;background:var(--em)"></i></div><span class="tiny">${b.c} / ${b.g}</span>`}</div>`}
+function distKm(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function machinesTab(){const list=S.machines.map(m=>({m,d:myPos?distKm(myPos,MLL[m.loc]):null})).sort((x,y)=>x.d==null?0:x.d-y.d);
+ return `<div class="row sp"><div><h3 style="margin:0">EcoReward machines</h3><p class="tiny" style="margin-top:4px">Sample machines placed at approximate locality centres. No machine is installed yet.</p></div><button class="btn gh sm" data-act="myloc">${myPos?'Location shared':'Sort by distance from me'}</button></div>
+ <div class="grid" style="margin-top:16px">${list.map(({m,d})=>{const L=LOC[m.loc],ll=MLL[m.loc];return `<div class="card"><div class="row sp"><b>${m.id}</b><span class="pill" style="${m.on?'':'background:#3a1a16;color:#f3a196'}">${m.on?'Online':'Offline'}</span></div><div class="small">${esc(m.site)}</div><div class="tiny">${esc(L.l)}, ${esc(L.c)} · ${esc(L.d)}${d!=null?` · about ${d<10?d.toFixed(1):Math.round(d)} km away`:''}</div>
+ <div class="row" style="gap:6px;margin-top:10px">${Object.entries(MAT).map(([k,v])=>`<span class="mtag" style="border-color:${v.c}">${v.n} ${Math.round(m.fill[k])}%</span>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><button class="btn sm" data-act="scanAt" data-id="${m.id}" ${m.on?'':'disabled'}>Scan and return here</button><a class="btn gh sm" href="https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}" target="_blank" rel="noopener">View area on map</a></div></div>`}).join('')}</div>`}
+function openScan(mid){if(!S.user){location.hash='#/app';toast('Create a demo account to scan');return}const on=S.machines.filter(m=>m.on);scanS={step:mid?2:1,mid:mid||(on[0]&&on[0].id),ses:mid?newSes(mid):null,res:[],before:myCityRank()};drawScan()}
+function drawScan(){const st=scanS;if(!st)return;let h='';
+ if(st.step===1)h=`<div class="row sp"><h3 style="margin:0">Scan the machine</h3><button class="btn gh sm" data-act="scanClose">Close</button></div><div class="vf" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="sl"></span><p>Point at the QR code on the machine screen</p></div><p class="tiny">Demo: the camera is not used. Pick the machine you are standing at, or type its code.</p>
+ <label for="scM">Machine</label><select id="scM">${S.machines.map(m=>`<option value="${m.id}" ${m.on?'':'disabled'} ${m.id===st.mid?'selected':''}>${m.id} · ${esc(m.site)}${m.on?'':' (offline)'}</option>`).join('')}</select>
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="scanGo">Simulate QR scan</button></div><label for="scCode">Or enter the machine code</label><div class="row" style="flex-wrap:nowrap"><input id="scCode" placeholder="ER-002"><button class="btn gh" data-act="scanCode">Connect</button></div>`;
+ else if(st.step===2){const m=S.machines.find(x=>x.id===st.mid),left=Math.max(0,Math.round((st.ses.exp-Date.now())/1000));h=`<div class="row sp"><div><h3 style="margin:0">Connected to ${m.id}</h3><div class="tiny">${esc(m.site)} · session ${st.ses.token} · ${left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left`:'expired'}</div></div><button class="btn gh sm" data-act="scanFinish">Finish</button></div>
+ <p class="mute small" style="margin-top:12px">Drop items one at a time. Choose what you are inserting:</p><div class="itiles">${ITEMS.map((it,i)=>`<button class="itile" data-act="scanItem" data-i="${i}"><svg viewBox="0 0 100 100" width="34" fill="${MAT[it[1]].c}" aria-hidden="true">${MICON[it[1]]}</svg><span>${it[0]}</span></button>`).join('')}</div>
+ <label class="row" style="color:var(--ink);gap:8px"><input id="scT" type="checkbox" style="width:auto;min-height:0"> Tampered weight (fraud test)</label>
+ <div id="scRes" style="margin-top:12px">${st.res.length?st.res.slice().reverse().map(r=>`<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)">${esc(r.name)} · ${r.msg}</div>`).join(''):'<p class="tiny">No items yet.</p>'}</div>`}
+ else{const ok=st.res.filter(r=>r.status==='verified'),pts=ok.reduce((a,r)=>a+r.pts,0),sc=ok.reduce((a,r)=>a+r.sc,0),after=myCityRank();h=`<div class="receipt"><svg viewBox="0 0 100 100" width="64" fill="var(--mint)" aria-hidden="true">${MICON.plastic}</svg><h2>Great job!</h2><p class="mute">${ok.length} of ${st.res.length} item${st.res.length===1?'':'s'} accepted${st.res.length-ok.length?`, ${st.res.length-ok.length} rejected or held for review`:''}.</p>
+ <div class="row" style="justify-content:center;gap:28px"><div><div class="big">+${pts}</div><div class="tiny">EcoPoints</div></div><div><div class="big">+${Math.round(sc*10)/10}</div><div class="tiny">eco score</div></div><div><div class="big">${after?'#'+after:'—'}</div><div class="tiny">city rank this month</div></div></div>
+ <p class="tiny" style="margin-top:12px">Accepted items go to the authorised recycler that empties this machine.</p><button class="btn" data-act="scanClose" style="margin-top:8px">Done</button></div>`}
+ openModal(h)}
+
+/* ---------- router ---------- */
+function route(){const h=location.hash.replace(/^#\/?/,'');const [p,arg]=h.split('/');const fn=pages[p]||pages[''];
+ const y=window.scrollY;$('#main').innerHTML=fn(arg);
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+p));
+ $('#acctBtn').textContent=S.user?'My wallet':'Sign in';$('#fab').hidden=!(p==='app'&&S.user);document.body.classList.toggle('hasfab',!$('#fab').hidden);$('#links').classList.remove('open');
+ if(p==='express')drawGrid();drawCart();bindPage(p);
+ if(route.last===location.hash)window.scrollTo(0,y);else window.scrollTo(0,0);route.last=location.hash}
+function bindPage(p){
+ const qs=$('#qs');if(qs)qs.oninput=()=>{q=qs.value;drawGrid()};
+ if(p==='rewards'){const calc=()=>{const rv=+$('#rv').value||0,sv=+$('#sv').value||0,sh=(+$('#sh').value||0)/100,pv=+$('#pv').value||0.1;const ppk=Math.round((rv+sv)*sh/pv);$('#ppk').textContent=ppk;$('#ppx').textContent=`A 25 g bottle would earn about ${Math.round(ppk*0.025)} points, worth ${inr(ppk*0.025*pv)} to the user; EcoReward keeps ${inr((rv+sv)*(1-sh)*0.025)} per bottle.`};['rv','sv','sh','pv'].forEach(i=>$('#'+i).oninput=calc);calc()}
+ const lf=$('#leadForm');if(lf){$('#leadList').innerHTML=leadList();lf.onsubmit=e=>{e.preventDefault();const n=$('#ln').value.trim(),o=$('#lo').value.trim(),em=$('#le').value.trim();if(!n||!o||!/^\S+@\S+\.\S+$/.test(em)){toast('Fill name, organisation and a valid email');return}S.leads.push({name:n,org:o,type:$('#lt').value,email:em,msg:$('#lm').value,t:Date.now()});save();lf.reset();$('#leadList').innerHTML=leadList();toast('Request saved (demo)')}}
+ const dm=$('#dm');if(dm){dm.selectedIndex=depSel.m;$('#di').value=depSel.i}
+ const lv=$('#lbView');if(lv)lv.onchange=()=>{LB.view=lv.value;route()};
+ const hs=$('#homeSel');if(hs)hs.onchange=()=>{S.user.home=hs.value;audit('user','home area changed',hs.value);save();route();toast('Home area updated')};
+ const sf=$('#signForm');if(sf)sf.onsubmit=e=>{e.preventDefault();const n=$('#un').value.trim();if(!n){toast('Enter your name');return}S.user={id:'U'+Date.now(),name:n,home:$('#uh').value,joined:Date.now(),org:$('#uc').value.trim(),ref:'ECO'+Math.random().toString(36).slice(2,7).toUpperCase(),coupons:[]};note('Welcome to EcoReward, '+n);save();appTab='Overview';route()}}
+function openModal(html){$('#modal').innerHTML=html;$('#modal').classList.add('open');$('#scrim').classList.add('open')}
+function closeAll(){if(scanS&&scanS.step){scanS=null;setTimeout(route,0)}$('#modal').classList.remove('open');$('#drawer').classList.remove('open');$('#scrim').classList.remove('open')}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='scanOpen')openScan();
+ else if(a==='scanAt')openScan(id);
+ else if(a==='scanClose'){scanS=null;closeAll();route()}
+ else if(a==='scanGo'||a==='scanCode'){const v=a==='scanGo'?$('#scM').value:($('#scCode').value||'').trim().toUpperCase();const m=S.machines.find(x=>x.id===v);if(!m){toast('No machine with code '+v);return}if(!m.on){toast(m.id+' is offline');return}scanS.mid=m.id;scanS.ses=newSes(m.id);scanS.step=2;audit('user','QR session opened',m.id+' · '+scanS.ses.token);drawScan()}
+ else if(a==='scanItem'){const it=ITEMS[+b.dataset.i];const t=$('#scT').checked;b.disabled=true;setTimeout(()=>{const {rec,msg}=processItem(it,scanS.mid,t,scanS.ses);scanS.res.push({name:it[0],msg,status:rec.status,pts:rec.pts,sc:rec.status==='verified'?rec.g/1000*S.cfg.w[rec.smat]:0});drawScan()},450)}
+ else if(a==='scanFinish'){scanS.step=3;drawScan();rankToast(scanS.before)}
+ else if(a==='myloc'){if(!navigator.geolocation){toast('Location not available in this browser');return}navigator.geolocation.getCurrentPosition(p=>{myPos=[p.coords.latitude,p.coords.longitude];route()},()=>toast('Location not shared'),{timeout:8000})}
+ else if(a==='lbp'){LB.period=b.dataset.k;route()}
+ else if(a==='lbl'){LB.level=b.dataset.k;route()}
+ else if(a==='report')reportCSV();
+ else if(a==='replay'){const res=$('#dres');if(!lastDep){toast('Make a deposit first');return}audit('machine '+lastDep.m,'duplicate rejected',lastDep.id+' · QR session '+lastDep.token+' already used');save();if(res)res.innerHTML=`<p><b style="color:var(--warn)">Duplicate ignored</b> · deposit ${lastDep.id} was already processed and QR session ${lastDep.token} is used. No points or eco score added.</p>`}
+ else if(a==='review'){const v=b.dataset.v,ids=b.dataset.ids.split(',');ids.forEach(x=>{const own=S.deposits.find(d=>d.id===x);if(own){own.status=v==='ok'?'verified':'rejected';if(v==='ok')payDeposit(own)}else S.reviews[x]=v});audit('operator',(v==='ok'?'approved ':'rejected ')+ids.length+' deposit(s)',ids[0]+(ids.length>1?' …':''));save();route();toast(v==='ok'?'Approved: now counts in rankings':'Rejected')}
+ else if(a==='cfgsave'){for(const k of Object.keys(MNAME))S.cfg.w[k]=Math.max(0,+$('#w_'+k).value||0);S.cfg.cap=Math.max(1,+$('#c_cap').value||300);S.cfg.day=Math.max(0,+$('#c_day').value||0);S.cfg.quality=Math.min(1,Math.max(0,(+$('#c_q').value||0)/100));S.cfg.community=$('#c_comm').checked;audit('operator','scoring settings changed',JSON.stringify(S.cfg.w));save();route();toast('Saved. Rankings recalculated.')}
+ else if(a==='inc'){const p=P.find(x=>x.id===id);const n=(S.cart[id]||0);if(n>=p.stock){toast('Only '+p.stock+' in stock');return}S.cart[id]=n+1;save();drawGrid();drawCart();if(location.hash==='#/'||location.hash==='')route()}
+ else if(a==='dec'){S.cart[id]=Math.max(0,(S.cart[id]||0)-1);if(!S.cart[id])delete S.cart[id];save();drawGrid();drawCart();if(location.hash==='#/'||location.hash==='')route()}
+ else if(a==='cat'){cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===cat));drawGrid()}
+ else if(a==='pd'){const p=P.find(x=>x.id===id),m=MERCH.find(x=>x.id===p.m);openModal(`${pimg(p)}<h3 style="margin-top:14px">${esc(p.name)}</h3><p class="mute">${p.cat} · sold by ${m.name}, ${m.km} km away</p><div class="row sp"><b>${inr(p.price)}</b><span class="tiny">${p.stock>0?p.stock+' in stock':'Out of stock'} (demo)</span></div><p class="small mute">Or about ${Math.ceil(p.price/POINT_VALUE)} EcoPoints if paid fully in points (orders allow up to 50% in points).</p><div class="row" style="margin-top:14px">${p.stock>0?`<button class="btn" data-act="inc" data-id="${p.id}">Add to cart</button>`:''}<button class="btn gh" data-act="closeAll">Close</button></div>`)}
+ else if(a==='closeAll')closeAll();
+ else if(a==='checkout')checkout();
+ else if(a==='place')place();
+ else if(a==='track'){location.hash='#/track/'+id}
+ else if(a==='cancel'){const o=S.orders.find(x=>x.id===id);if(o&&o.st<2){o.st=5;if(o.pts)credit('refund-'+o.id,o.pts,'refund','Refund for cancelled order '+o.id);o.items.forEach(i=>{const p=P.find(x=>x.id===i.id);if(p)p.stock+=i.n});note('Order '+o.id+' cancelled and refunded');save();route();toast('Order cancelled')}}
+ else if(a==='loc'){const t=$('#locTxt');if(!navigator.geolocation){t.textContent='Location is not available in this browser.';return}t.textContent='Asking for permission…';navigator.geolocation.getCurrentPosition(()=>{t.textContent='Location received. Partner shops near you will appear once merchants join; showing demo shops for now.'},()=>{t.textContent='Location not shared. Showing demo shops.'},{timeout:8000})}
+ else if(a==='tab'){appTab=b.dataset.t;if(location.hash!=='#/app')location.hash='#/app';else route()}
+ else if(a==='signout'){S.user=null;save();route()}
+ else if(a==='deposit')deposit();
+ else if(a==='coupon'){const pts=+b.dataset.p;if(bal()<pts){toast('You need '+pts+' points');return}const code='CP'+Math.random().toString(36).slice(2,8).toUpperCase();credit('cp-'+code,-pts,'spend','Coupon: '+b.dataset.c);S.user.coupons=S.user.coupons||[];S.user.coupons.push({name:b.dataset.c,code,t:Date.now()});note('Coupon redeemed: '+b.dataset.c);save();route();toast('Coupon added (demo)')}
+ else if(a==='copyref'){try{navigator.clipboard.writeText(S.user.ref);toast('Code copied')}catch(err){toast(S.user.ref)}}
+ else if(a==='support'){if(!$('#sm').value.trim()){toast('Write a message first');return}note('Support request recorded (demo, not sent)');save();$('#sm').value='';toast('Saved in demo only, not sent')}
+ else if(a==='sim'){simOn=!simOn;clearInterval(simT);if(simOn)simT=setInterval(simStep,2000);route()}
+ else if(a==='empty'){const m=S.machines.find(x=>x.id===id);m.fill={plastic:0,paper:0,wet:0};S.maint.push({t:Date.now(),text:m.id+' emptied, all bins'});save();route()}
+ else if(a==='power'){const m=S.machines.find(x=>x.id===id);m.on=!m.on;m.last=Date.now();if(m.on)m.motor='ok';S.maint.push({t:Date.now(),text:m.id+(m.on?' brought online':' marked offline')});save();route()}
+});
+$('#cartBtn').onclick=()=>{drawCart();$('#drawer').classList.add('open');$('#scrim').classList.add('open')};
+$('#scrim').onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#menuBtn').onclick=()=>{const l=$('#links');l.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',l.classList.contains('open'))};
+window.addEventListener('hashchange',route);
+setInterval(tick,3000);
+route();
+}
+</script>
+</body>
+</html>
